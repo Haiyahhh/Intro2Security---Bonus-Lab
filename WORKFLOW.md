@@ -16,7 +16,7 @@ Ba quy tắc quan trọng nhất:
 |:--|:--|:--|:--|:--|:--|:--|
 | Uy | A | `uy/certificates`, `uy/session` | `generate_certificate`, `receive_certificate`, khởi tạo session cho người gửi và người nhận đầu tiên | 1, 6, 11 | Hoài Anh | Q2, Q4, Q6; Part 1 slides |
 | Hoài Anh | B | `ha/kdf-chain`, rồi `ratchet` | `kdf_ck`, `kdf_rk`, `send_message`, `receive_message`, header | 2–4, 7–10, 12–15 | Uy | Q1, Q3; Part 2 slides |
-| Hoàng | C | `hoang/gov`, `hoang/experiments` | Nối `gov_wrap` vào `send_message`, experiment scripts | 5, 16 | Phần gov | Setup repo, **tag version**, evidence, appendix; Q5; Part 3 slides |
+| Hoàng | C | `hoang/gov`, `hoang/experiments` | Viết `gov_wrap` rồi nối vào `send_message`, experiment scripts | 5, 16 | Phần gov | Setup repo, **tag version**, evidence, appendix; Q5; Part 3 slides |
 
 - **Chỉ Hoàng tạo tag** (`v0`, `v1`, ...) để không bị trùng hay lệch tag.
 - Hoài Anh viết cả send lẫn receive, nên hai phía luôn derive cùng một bộ key.
@@ -49,17 +49,12 @@ git add .
 git commit -m "Starter code from CS 255 project 2 (unchanged)"
 ```
 
-Commit thứ hai là `gov_wrap`. **Người đã viết `gov_wrap`** chép `messenger.py` có `gov_wrap` vào `src/`, thêm file prompt của nó, rồi commit, để A3 ghi đúng tên tác giả:
-
-```bash
-git add src/messenger.py prompts/
-git commit -m "gov_wrap: encrypt mk for the government [<prompt ID>]"
-```
+`src/messenger.py` phải là bản gốc trong file zip, trong đó cả bốn method đều còn `raise NotImplementedError`. Không chép file `messenger.py` nào khác vào.
 
 Sau đó Hoàng tag `v0` và đẩy lên GitHub (tạo repo **trống, private** trên GitHub trước, rồi add Uy và Hoài Anh làm collaborator):
 
 ```bash
-git tag -a v0 -m "v0: starter code + gov_wrap"
+git tag -a v0 -m "v0: original starter code"
 git remote add origin https://github.com/<user>/<repo>.git
 git push -u origin main --tags
 ```
@@ -214,7 +209,7 @@ git push
 
 | Tag | Khi nào | Test |
 |:--|:--|:--|
-| `v0` | Sáng thứ Bảy | Chưa có |
+| `v0` | Sáng thứ Bảy (starter code gốc) | Chưa có |
 | `v1` | Tối thứ Bảy | 1, 6, 11 |
 | `v2` | Tối thứ Bảy | Các test một chiều (2, 3, 9) |
 | `v3` | Tối Chủ nhật | 1 đến 16 |
