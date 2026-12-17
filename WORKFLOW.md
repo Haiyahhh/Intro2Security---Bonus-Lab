@@ -158,31 +158,36 @@ Uy merge phần khởi tạo session vào `ratchet` (hoặc vào `main` trước
 
 ## 6. Ghi lại prompt (A1)
 
-Mỗi người có prefix riêng nên không bao giờ trùng số: **Uy = `U`**, **Hoài Anh = `A`**, **Hoàng = `H`**. File đặt là `prompts/U01.md`, `prompts/A01.md`, `prompts/H01.md`, ... Kế hoạch làm với Claude là `prompts/P00.md`.
+Mỗi người có prefix riêng nên không bao giờ trùng số: **Uy = `U`**, **Hoài Anh = `A`**, **Hoàng = `H`**. File đặt là `prompts/U01.md`, `prompts/A01.md`, `prompts/H01.md`, ... Prompt chung của nhóm (chat lập kế hoạch với Claude) dùng prefix `P`: `prompts/P01.md`, `P02.md`, ... **Mỗi file chỉ chứa một cặp prompt/answer**, kể cả khi nhiều prompt nằm trong cùng một đoạn chat.
 
-Mẫu file prompt:
+Mẫu file prompt: copy `prompts/_EXAMPLE.md`, đổi tên thành ID của mình, rồi điền vào. Xem `prompts/P01.md` để có một file đã điền đầy đủ. Format:
 
 ```markdown
 # U03 — receive_certificate signature check
 
-- Ngày giờ: 2026-12-19 10:30
+- Ngày giờ: 2026-12-19 10:30 (GMT+7)
 - Người hỏi: Uy
-- Tool: ChatGPT / Claude / Copilot / ...
-- Version, step: v1, step 1
+- Tool: ChatGPT, model <tên model>
+- Version, step: `v1`; step 1: certificates
 - Share link: https://...
+- File gửi kèm: `messenger.py` (chỉ thêm dòng này khi có gửi file)
 
 ## Prompt (nguyên văn)
 
-...
+> ...
 
-## Answer (nguyên văn, hoặc phần đã dùng + link)
+## Answer (tóm tắt; bản đầy đủ ở share link)
 
 ...
 
 ## Mình đã làm gì với câu trả lời
 
-Dùng nguyên / sửa (sửa gì) / bỏ (vì sao, ví dụ: test 6 fail, trái với spec section 3.5)
+Dùng nguyên / Sửa (sửa gì) / Bỏ (vì sao, ví dụ: test 6 fail, trái với spec section 3.5)
 ```
+
+Không có share link: dán toàn bộ câu trả lời nguyên văn và đổi tiêu đề thành "Answer (nguyên văn)".
+
+Prompt về công cụ (Git, cài đặt môi trường, dịch tài liệu) không cần file riêng: ghi một dòng vào `prompts/OTHER.md` (ngày, người hỏi, tool, hỏi gì). Appendix A1 có một câu nói rằng nhóm có dùng AI cho các việc này.
 
 Khi AI trả lời sai, **giữ lại file đó**: template cần ít nhất một slide "AI was wrong".
 
