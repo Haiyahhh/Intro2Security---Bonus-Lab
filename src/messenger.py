@@ -63,6 +63,22 @@ class MessengerClient:
         """
         raise NotImplementedError("not implemented!")
 
+    def _init_sender_session(self, name: str) -> None:
+        if name not in self.certs:
+            raise ValueError(f"Missing certificate for {name}")
+        dhr = self.certs[name]["public_key"]
+        rk0 = compute_dh(self._identity["private"], dhr)
+        dhs = generate_eg()
+        dh_out = compute_dh(dhs["private"], dhr)
+        rk, cks = hkdf(dh_out, rk0, "ratchet")
+        self.conns[name] = {"DHs": dhs, "DHr": dhr, "rk": rk, "CKs": cks, "CKr": None}
+
+    def _init_receiver_session(self, name: str) -> None:
+        if name not in self.certs:
+            raise ValueError(f"Missing certificate for {name}")
+        rk = compute_dh(self._identity["private"], self.certs[name]["public_key"])
+        # According to Signal 3.3, Bob uses cert key pair as the initial DHS.
+        self.conns[name] = {"DHs": self._identity, "DHr": None, "rk": rk, "CKs": None, "CKr": None }
 
     def send_message(self, name: str, plaintext: str) -> tuple[dict, tuple[bytes, bytes]]:
         """
