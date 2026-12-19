@@ -32,6 +32,7 @@ class MessengerClient:
         self.gov_public_key = gov_public_key
         self.conns = {}  # data for each active connection
         self.certs = {}  # certificates of other users
+        self._identity = None
 
 
     def generate_certificate(self, username: str) -> dict:
@@ -45,8 +46,9 @@ class MessengerClient:
         Returns:
             certificate: dict
         """
-        raise NotImplementedError("not implemented!")
-        certificate = {}
+        pair = generate_eg()
+        self._identity = pair
+        certificate = {"username": username, "public_key": pair["public"]}
         return certificate
 
 
@@ -61,7 +63,11 @@ class MessengerClient:
         Returns:
             None
         """
-        raise NotImplementedError("not implemented!")
+        if not isinstance(certificate, dict) or "username" not in certificate or "public_key" not in certificate:
+            raise ValueError("Tampering detected!")
+        if not verify_with_ecdsa(self.ca_public_key, str(certificate), signature):
+            raise ValueError("Tampering detected!")
+        self.certs[certificate["username"]] = certificate        
 
 
     def send_message(self, name: str, plaintext: str) -> tuple[dict, tuple[bytes, bytes]]:
