@@ -226,3 +226,6 @@ __marimo__/
 # MacOS
 __MACOSX/
 .DS_Store
+
+# Claude Code
+CLAUDE.md
