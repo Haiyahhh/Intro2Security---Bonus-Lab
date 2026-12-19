@@ -407,6 +407,27 @@ Format: `ngày | ai quyết định | quyết định | lý do hoặc nguồn`. 
 
 ## T12. Tag version (chỉ Hoàng)
 
+
+Nối phần session của Uy vào: merge PR session của Uy vào `main` trước, rồi trên branch `ratchet` chạy `git merge origin/main` để thay placeholder bằng code thật. Nên ngồi cùng nhau (hoặc share màn hình) lúc nối hai phần này.
+
+Khi `ratchet` xong, mở PR vào `main` ([T6](#t6-mở-pull-request)). Uy đã pair rồi nên Hoàng là người review ([T7](#t7-review-test-approve-và-merge-pr-của-teammate)).
+
+---
+
+## T11. Ghi một quyết định
+
+Ghi một dòng vào `DECISIONS.md` ngay khi quyết định, rồi commit trên branch đang làm (hoặc một branch riêng nếu không gắn với code nào):
+
+```text
+2026-12-19 | Uy, Hoài Anh | hkdf(dh_out, rk, "ratchet") -- rk làm salt, theo spec KDF_RK | Signal spec 5.2
+```
+
+Format: `ngày | ai quyết định | quyết định | lý do hoặc nguồn`. Quyết định nào ảnh hưởng tới code của người khác (tên field, kiểu dữ liệu) thì nhắn cho cả nhóm.
+
+---
+
+## T12. Tag version (chỉ Hoàng)
+
 Làm ở mỗi buổi check-in 21h, khi một version đã merge vào `main` và pass đúng các test của nó. Chỉ Hoàng tag để tag không bị trùng hay lệch.
 
 ```bash
@@ -492,6 +513,11 @@ Làm vào thứ Hai.
   git log --all --date=short --pretty=format:'%h %ad %an%d %s' > experiments/A3_git_log.txt
   ```
 
+
+  ```bash
+  git log --all --date=short --pretty=format:'%h %ad %an%d %s' > experiments/A3_git_log.txt
+  ```
+
 - **A1:** gom tất cả file trong `prompts/` (mọi folder) theo thứ tự ngày giờ.
 - **A2:** các file `experiments/E*_output_*.txt`.
 
@@ -569,4 +595,5 @@ Format:
 ## Mình đã làm gì với câu trả lời
 
 Dùng nguyên / Sửa (sửa gì) / Bỏ (vì sao, ví dụ: test 6 fail, trái với spec section 3.5)
+```
 ```
