@@ -6,6 +6,8 @@
 # ______________
 # Please implement the functions below according to the assignment spec
 ###############################################################################
+from email import header, message
+
 from lib import (
     gen_random_salt,
     generate_eg,
@@ -34,6 +36,27 @@ class MessengerClient:
         self.certs = {}  # certificates of other users
         self._identity = None
 
+    @staticmethod
+    def kdf_ck(ck: bytes) -> tuple[bytes, bytes]:
+        """
+        Derive the next chain key and message key from the current chain key.
+
+        Inputs:
+            ck: Current chain key (32 bytes)
+        
+        Returns:
+            (next_ck, mk): tuple of next chain key and message key (both 32 bytes)
+        """
+        if ck is None or len(ck) != 32:
+            raise ValueError("Invalid chain key")
+        mk = hmac_to_aes_key(ck, "1")
+        next_ck = hmac_to_hmac_key(ck, "2")
+        return next_ck, mk
+
+    @staticmethod
+    def kdf_rk(rk: bytes, dh_output: bytes) -> tuple[bytes, bytes]:
+        new_rk, chain_key = hkdf(dh_output, rk, "ratchet")
+        return new_rk, chain_key
 
     def generate_certificate(self, username: str) -> dict:
         """
