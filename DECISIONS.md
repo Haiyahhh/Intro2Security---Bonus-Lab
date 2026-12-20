@@ -2,6 +2,7 @@
 
 Mỗi dòng là một quyết định: `ngày | ai quyết định | quyết định | lý do hoặc nguồn`.
 Chỗ `<...>` là phần cần điền từ buổi họp trước khi commit.
+Quyết định cũ không sửa hay xoá; quyết định mới thay thế thì ghi thêm một dòng và nói rõ thay dòng nào. Mục "Chênh lệch giữa kế hoạch và repo" ở cuối file đối chiếu roadmap (`docs/Double Ratchet lab team roadmap.md`), `WORKFLOW.md` và các tag thật.
 
 ## 2026-12-19 (thứ Bảy)
 
@@ -11,11 +12,11 @@ Chỗ `<...>` là phần cần điền từ buổi họp trước khi commit.
 
 2026-12-19 | Cả nhóm | State của mỗi contact trong `self.conns[name]` gồm: DHs, DHr, RK, CKs, CKr | Tên field theo Signal spec section 3.2; bỏ Ns, Nr, PN vì chưa làm bonus. Nguồn: P09
 
-2026-12-19 | Cả nhóm | Giá trị ban đầu sau khi khởi tạo session: người gửi đầu tiên <...>; người nhận đầu tiên <...> | Handout phần "Starting a session"; Signal spec section 3.3
+2026-12-19 | Cả nhóm | Giá trị ban đầu sau khi khởi tạo session: người gửi đầu tiên: `rk0 = compute_dh(cert private của mình, cert public của người nhận)`, tạo ratchet key pair mới `DHs`, `DHr` = cert public key của người nhận, một bước root KDF cho ra `RK`, `CKs`, `CKr = None`; người nhận đầu tiên: `rk0` tính từ phía mình, `DHs` = cert key pair của mình (`self._identity`), `DHr = None`, `CKs = CKr = None` (điền ngày 2026-12-20 theo code của Uy) | Handout phần "Starting a session"; Signal spec section 3.3
 
 2026-12-19 | Cả nhóm | Kiểu dữ liệu: key là `bytes`; key pair là dict `{"public", "private"}` từ `generate_eg()` | Để placeholder của Hoài Anh khớp với code của Uy
 
-2026-12-19 | Cả nhóm | Tên field trong header cho ratchet public key: `<tên>` | Phía send và receive phải dùng cùng một tên
+2026-12-19 | Cả nhóm | Tên field trong header cho ratchet public key: `"public_key"` (điền ngày 2026-12-20 theo code của Hoàng) | Phía send và receive phải dùng cùng một tên
 
 2026-12-19 | Cả nhóm | Prompt ID theo người: Uy = `U01`, Hoài Anh = `A01`, Hoàng = `H01`; prompt chung của nhóm (chat lập kế hoạch với Claude) = `P01`, `P02`, ...; mỗi cặp prompt/answer một file | Tránh trùng số khi merge branch. Nguồn: P11, P13
 
@@ -49,8 +50,43 @@ Chỗ `<...>` là phần cần điền từ buổi họp trước khi commit.
 
 2026-12-20 | Hoàng, Hoài Anh | Quyết định để  Hoàng handle phần sending và receiving thay cho Hoài Anh | Hoài Anh không tự tin với khả năng code của mình trong khi thời gian còn khá ngắn và gấp rút.
 
+2026-12-20 | Hoàng | Đổi key root key trong `self.conns[name]` từ `"rk"` thành `"RK"` (trong `_init_sender_session`, `_init_receiver_session`, `receive_message`); thay dòng `"rk"` của Uy ngày 2026-12-19 | Khớp quyết định state ngày 2026-12-19 (DHs, DHr, RK, CKs, CKr). Nguồn: H17, H26
+
+2026-12-20 | Hoàng | `gov_wrap`: mỗi message một cặp El Gamal mới `(r, g^r)`; mã hoá nguyên `mk` 32 bytes, không `.hex()`; trả về `(v_gov, c_gov, iv_gov)` | `gov_decrypt` trong test dùng `decode_bytes=False` rồi dùng kết quả trực tiếp làm AES key; bản `.hex()` trong PR #5 (tag `v2.1`) làm government nhận key 64 bytes. Sửa trên `hoang/sending-receiving`. Nguồn: H12, H23, H24, experiment E04
+
+2026-12-20 | Hoàng | `receiver_iv` và `iv_gov` dùng `gen_random_salt()` mặc định 16 bytes, gọi riêng cho từng IV | Handout chỉ yêu cầu IV ngẫu nhiên mới cho mỗi lần mã hoá AES-GCM. Nguồn: H15
+
+2026-12-20 | Hoàng | `receive_message` chỉ DH ratchet khi key trong header khác `DHr`; sau ratchet lưu `DHr` và `RK` mới | Signal spec 3.5; bản đầu so với `DHs` của chính mình nên ratchet ở mọi message, làm test 4, 9, 10, 15 fail ("MAC check failed"). Nguồn: H25, experiment E05
+
+2026-12-20 | Hoàng | `receive_message` sửa state trước khi decrypt và không rollback khi decrypt fail (chưa dùng `copy.deepcopy`) | Test 1–18 vẫn pass; rollback để lại cho `v4` (dọn dẹp). Nguồn: H10, H18
+
+2026-12-20 | Hoàng | Tag `v2.1` cho merge commit của PR #5 (`gov_wrap` đứng riêng, chưa được `send_message` gọi; pass test 1, 6, 11) | Roadmap không có tag riêng cho `gov_wrap`; PR #5 merge sau `v2` và trước khi phần send/receive xong, nên đặt giữa `v2` và `v3`
+
+2026-12-20 | Hoàng | Tag `v3` đặt trên commit cuối của branch `hoang/sending-receiving` (send, receive, DH ratchet, government copy; pass test 1–18) ngay khi mở PR, không chờ merge vào `main` | Khác `WORKFLOW.md` T12 (tag sau khi merge). Commit được tag vẫn nằm trong lịch sử `main` sau khi PR merge bằng merge commit, nên checkout `v3` vẫn ra đúng code
+
+2026-12-20 | Hoàng | Experiment để kiểm tra lúc phát triển (E02–E05) mỗi cái một folder `experiments/E<NN>_<tên>/` gồm script và ảnh chụp `test<k>_src.png` / `test<k>_res.png`; các experiment bảo mật trong roadmap (E02–E10 cũ) đánh số tiếp từ E06 | Giáo viên yêu cầu code/lệnh kiểm tra ngoài bộ test gốc kèm ảnh chụp kết quả; giữ ID không trùng. Nguồn: H20, H21
+
+## Chênh lệch giữa kế hoạch và repo
+
+Đối chiếu roadmap, `WORKFLOW.md` và repo thật, cập nhật ngày 2026-12-20. Tag đã push không sửa lại; chênh lệch được ghi ở đây và giải thích trong slide journey.
+
+| # | Nội dung | Kế hoạch (roadmap / `WORKFLOW.md`) | Thực tế trong repo | Xử lý |
+|:--|:--|:--|:--|:--|
+| 1 | Tag `v1` | Annotated tag sau khi xong certificates, pass test 1, 6, 11; khởi tạo session làm sau `v1` | Lightweight tag trên merge commit của PR #3 (`c8ec44a`), message là message của merge commit; gồm cả certificates lẫn khởi tạo session; pass test 1, 6, 11 | Giữ tag. `v1` = certificates + khởi tạo session |
+| 2 | Tag `v2` | Một symmetric chain một chiều, chưa DH ratchet; pass các test một chiều (2, 3, 9); tag tối thứ Bảy | Merge commit của PR #4 (`f888260`): chỉ có `kdf_ck`, `kdf_rk` (thiếu `self`, chưa được gọi); pass test 1, 6, 11 như message của tag ghi; tag ngày Chủ nhật | Giữ tag. Bỏ qua bước "chain một chiều", đi thẳng lên DH ratchet đầy đủ ở `v3` |
+| 3 | `gov_wrap` | Viết riêng ngày thứ Bảy trên `hoang/gov`, nối vào `send_message` ngày Chủ nhật; không có tag riêng, nằm trong `v3` | Branch `hoang/government`, PR #5 mở Chủ nhật, merge sau `v2` → tag `v2.1`; bản trong PR #5 mã hoá `mk.hex()` (sai), được sửa trên `hoang/sending-receiving` | Thứ tự viết đúng kế hoạch; chỉ thêm tag `v2.1`. Lỗi `.hex()` là một bước journey |
+| 4 | `send_message`, `receive_message` | Hoài Anh viết trên branch `ratchet`, Uy pair | Hoàng viết trên `hoang/sending-receiving` | Đã ghi quyết định ngày 2026-12-20 |
+| 5 | Tag `v3` | Tag trên `main` sau khi merge; pass test 1–16 | Tag trên commit cuối của `hoang/sending-receiving` khi mở PR; pass test 1–18 | Đã ghi quyết định ngày 2026-12-20 |
+| 6 | Key root key trong state | `RK` (quyết định state 2026-12-19) | Code của Uy và dòng quyết định của Uy dùng `"rk"`; `v3` đổi thành `"RK"` | Đã ghi quyết định đổi tên ngày 2026-12-20 |
+| 7 | `kdf_ck`, `kdf_rk` | Một bản mỗi hàm | `messenger.py` có hai bản: bản của PR #4 ở đầu class (thiếu `self`) và bản có `self` ở cuối class; Python dùng bản ở cuối | Dọn ở `v4`: giữ một bản, có `self` (cần Hoài Anh đồng ý) |
+| 8 | Chỗ đặt file prompt | `prompts/U01.md`, `A01.md`, `H01.md` (phẳng) | Mỗi người một folder (`prompts/Uy/`, `prompts/Hoai Anh/`, `prompts/Hoang/`), prompt chung ở `prompts/Planning Prompts/` | `WORKFLOW.md` đã cập nhật theo thực tế |
+| 9 | Experiments | File phẳng `E<NN>_name.py` + `E<NN>_output.txt`; E02–E10 là experiment bảo mật | Folder theo experiment kèm ảnh chụp; E02–E05 là test phát triển (send, receive, gov wrap, conversation); comment đầu file E03 ghi nhầm "E02" | Đã ghi quyết định ngày 2026-12-20; `experiments/README.md` cần cập nhật theo cấu trúc folder |
+| 10 | Người thuyết trình | Bảng chia vai trong roadmap: Uy Part 1, Hoài Anh Part 2 | Quyết định ngày 2026-12-19 và bảng slides trong roadmap: Hoài Anh Part 1, Uy Part 2 | Theo quyết định ngày 2026-12-19 |
+| 11 | Test 17, 18 (bonus) | Có thể pass mà không cần bonus vì message vẫn đến đúng thứ tự | Pass ở `v3` mà chưa làm skipped message keys | Đúng như roadmap dự đoán; bonus cần out-of-order test tự viết |
+
 ## Chưa chốt
 
-- Thứ tự argument của `hkdf` (root key và DH output đặt ở đâu): Uy và Hoài Anh chốt sau khi đọc Signal spec section 5.2.
-- Hai hằng số c1, c2 dùng trong `kdf_ck`.
+- ~~Thứ tự argument của `hkdf`~~: đã thống nhất `hkdf(dh_output, rk, "ratchet")` (dòng của Uy và Hoài Anh ngày 2026-12-19, 2026-12-20).
+- Hai hằng số c1, c2 dùng trong `kdf_ck`: code đang dùng `"1"` và `"2"` (dòng của Hoài Anh ngày 2026-12-20), nhóm chưa xác nhận.
+- Giữ bản `kdf_ck` / `kdf_rk` nào (mục 7 ở trên).
 
