@@ -47,6 +47,8 @@ Chỗ `<...>` là phần cần điền từ buổi họp trước khi commit.
 
 2026-12-20 | Hoài Anh | `kdf_rk(rk, dh_output)` gọi `hkdf(dh_output, rk, "ratchet")` và trả về `(new_rk, chain_key)` | Giữ thống nhất với cách khởi tạo sender session của Task A: DH output là đầu vào HKDF, root key hiện tại được dùng làm `salt`, `info_str` là "ratchet". Nguồn: `code uy/session` và triển khai Task B.
 
+2026-12-20 | Hoàng, Hoài Anh | Quyết định để  Hoàng handle phần sending và receiving thay cho Hoài Anh | Hoài Anh không tự tin với khả năng code của mình trong khi thời gian còn khá ngắn và gấp rút.
+
 ## Chưa chốt
 
 - Thứ tự argument của `hkdf` (root key và DH output đặt ở đâu): Uy và Hoài Anh chốt sau khi đọc Signal spec section 5.2.

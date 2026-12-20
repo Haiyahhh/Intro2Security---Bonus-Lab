@@ -6,7 +6,6 @@
 # ______________
 # Please implement the functions below according to the assignment spec
 ###############################################################################
-
 from lib import (
     gen_random_salt,
     generate_eg,
@@ -143,11 +142,37 @@ class MessengerClient:
         Returns:
             (header, ciphertext): tuple(dict, tuple(bytes, bytes))
         """
-        raise NotImplementedError("not implemented!")
-        header = {}
+        
         ciphertext = ""
-        return header, ciphertext
 
+        # Start a session if there is none.
+        if name not in self.conns.keys():
+            self._init_sender_session(name)
+
+        # Symmetric ratchet step
+        next_ck, mk = self.kdf_ck(self.conns[name]["CKs"])
+        self.conns[name]["CKs"] = next_ck
+
+        # Government wrapper
+        v_gov, c_gov, iv_gov = self.gov_wrap(mk)
+
+        # New IV for the message
+        receiver_iv = gen_random_salt()
+
+        # Build the full header
+        header = {
+            "public_key": self.conns[name]["DHs"]["public"],
+            "receiver_iv": receiver_iv,
+            "v_gov": v_gov,
+            "c_gov": c_gov,
+            "iv_gov": iv_gov
+        }
+
+        # Encrypt: ciphertext = encrypt_with_gcm(mk, plaintext, receiver_iv, str(header))
+        ciphertext = encrypt_with_gcm(mk, plaintext, receiver_iv, str(header))
+
+        # Return the header and the ciphertext
+        return header, ciphertext
 
     def receive_message(self, name: str, message: tuple[dict, tuple[bytes, bytes]]) -> str:
         """
@@ -160,12 +185,60 @@ class MessengerClient:
         Returns:
             plaintext: str
         """
-        raise NotImplementedError("not implemented!")
+
+        # Start a session if there is none.
+        if name not in self.conns:
+            self._init_receiver_session(name)
+
         header, ciphertext = message
-        plaintext = ""
+        new_pk = header["public_key"]
+
+        # Compare the old and new public key, if different, do 1 ratchet step
+        connection = self.conns[name]
+        old_pk = connection["DHs"]["public"]  
+        if old_pk != new_pk:
+            old_pair = connection["DHs"]
+            new_pair = generate_eg()
+
+            root_key, chain_key_recv = self.kdf_rk(connection["rk"], compute_dh(old_pair["private"], new_pk))
+            root_key, chain_key_send = self.kdf_rk(root_key, compute_dh(new_pair["private"], new_pk))
+
+            connection["CKs"] = chain_key_send
+            connection["CKr"] = chain_key_recv
+            connection["DHs"] = new_pair
+        
+        # Symmetric ratchet
+        next_ck, mk = self.kdf_ck(self.conns[name]["CKr"])
+        connection["CKr"] = next_ck
+
+        # Decrypt the message
+        plaintext = decrypt_with_gcm(mk, ciphertext, header["receiver_iv"], str(header))
+
+        self.conns[name] = connection
         return plaintext
 
-    def gov_wrap(self, message_key: str) -> tuple[bytes, tuple[bytes, bytes], bytes]:
+
+    def kdf_ck(self, ck: bytes) -> tuple[bytes, bytes]:
+        """
+        Derive the next chain key and message key from the current chain key.
+
+        Inputs:
+            ck: Current chain key (32 bytes)
+        
+        Returns:
+            (next_ck, mk): tuple of next chain key and message key (both 32 bytes)
+        """
+        if ck is None or len(ck) != 32:
+            raise ValueError("Invalid chain key")
+        mk = hmac_to_aes_key(ck, "1")
+        next_ck = hmac_to_hmac_key(ck, "2")
+        return next_ck, mk
+
+    def kdf_rk(self, rk: bytes, dh_output: bytes) -> tuple[bytes, bytes]:
+        new_rk, chain_key = hkdf(dh_output, rk, "ratchet")
+        return new_rk, chain_key
+
+    def gov_wrap(self, message_key: bytes) -> tuple[bytes, tuple[bytes, bytes], bytes]:
         # Generate a new key pair: r and g^r
         gov_pair = generate_eg()
 
