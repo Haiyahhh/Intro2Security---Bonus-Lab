@@ -42,6 +42,11 @@ Chỗ `<...>` là phần cần điền từ buổi họp trước khi commit.
 2026-12-19 | Uy | `hkdf(dh_out, rk, "ratchet")` -- `rk` làm salt, `info_str = "ratchet"` (cần khớp với `kdf_rk` của Hoài Anh) | Signal spec 5.2 / `uy/session`
 
 
+## 2026-12-20 (Chủ nhật)
+
+2026-12-20 | Uy | Tạo script experiment độc lập `experiments/task_a.py` kiểm tra riêng phần Task A (7 checks: format cert, verify/store cert, 5 case giả mạo `ValueError("Tampering detected!")`, thiếu cert khi init session, state sender/receiver, khớp khóa `rk` & `CKs`/`CKr`, ratchet key mới mỗi session); nhận `src` qua `sys.argv[1]` | Kiểm chứng Task A trước khi Hoài Anh merge `send_message`/`receive_message`; tuân quy ước `git worktree` trong `WORKFLOW.md`. Nguồn: U19, U20
+
+
 ## Chưa chốt
 
 - Thứ tự argument của `hkdf` (root key và DH output đặt ở đâu): Uy và Hoài Anh chốt sau khi đọc Signal spec section 5.2.
