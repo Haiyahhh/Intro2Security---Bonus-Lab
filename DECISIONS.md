@@ -41,6 +41,11 @@ Chỗ `<...>` là phần cần điền từ buổi họp trước khi commit.
 
 2026-12-19 | Uy | `hkdf(dh_out, rk, "ratchet")` -- `rk` làm salt, `info_str = "ratchet"` (cần khớp với `kdf_rk` của Hoài Anh) | Signal spec 5.2 / `uy/session`
 
+## 2026-12-20 (Chủ Nhật)
+
+2026-12-20 | Hoài Anh | `kdf_ck(ck)` kiểm tra Chain Key đầu vào phải khác None và có độ dài 32 bytes; dùng `hmac_to_aes_key(ck, "1")` để sinh message key và `hmac_to_hmac_key(ck, "2")` để sinh chain key tiếp theo; hàm trả về `(next_ck, mk)` | Triển khai Task B theo cách tách biệt hai mục đích dẫn xuất key; thứ tự trả về khớp với cách sử dụng trong Double Ratchet. Cần xác nhận hai chuỗi "1" và "2" với đặc tả/handout trước khi chốt nếu nhóm chưa thống nhất.
+
+2026-12-20 | Hoài Anh | `kdf_rk(rk, dh_output)` gọi `hkdf(dh_output, rk, "ratchet")` và trả về `(new_rk, chain_key)` | Giữ thống nhất với cách khởi tạo sender session của Task A: DH output là đầu vào HKDF, root key hiện tại được dùng làm `salt`, `info_str` là "ratchet". Nguồn: `code uy/session` và triển khai Task B.
 
 ## Chưa chốt
 
