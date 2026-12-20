@@ -46,8 +46,12 @@ class MessengerClient:
         Returns:
             certificate: dict
         """
+        
+        # Generate a El Gamal key pair
         pair = generate_eg()
         self._identity = pair
+
+        # Return the certificate that's a dictionary contains the username and the public key
         certificate = {"username": username, "public_key": pair["public"]}
         return certificate
 
@@ -63,26 +67,48 @@ class MessengerClient:
         Returns:
             None
         """
+        
+        # Check if:
+        # 1. the certificate is a dictionary
+        # 2. the certificate includes a name
+        # 3. the certificate includes a public key
         if not isinstance(certificate, dict) or "username" not in certificate or "public_key" not in certificate:
             raise ValueError("Tampering detected!")
+        
+        # verify if this certificate is legit (meaning it is signed by a trusted CA)
         if not verify_with_ecdsa(self.ca_public_key, str(certificate), signature):
             raise ValueError("Tampering detected!")
+        
         self.certs[certificate["username"]] = certificate        
 
     def _init_sender_session(self, name: str) -> None:
         if name not in self.certs:
             raise ValueError(f"Missing certificate for {name}")
+        
+        # DH receiver = public key of the receiver
         dhr = self.certs[name]["public_key"]
+        
+        # Compute the Sender's first root chain key using the Sender's private key and the Receiver's public key
         rk0 = compute_dh(self._identity["private"], dhr)
+        
+        # Generate a new pair of DH Ratchet keys
         dhs = generate_eg()
+        
+        # Generate the input to the Root KDF
         dh_out = compute_dh(dhs["private"], dhr)
+        
+        # Output of the Root KDF is the Next root chain key (rk) and the chain key of the Sending KDF (cks)
         rk, cks = hkdf(dh_out, rk0, "ratchet")
+
         self.conns[name] = {"DHs": dhs, "DHr": dhr, "rk": rk, "CKs": cks, "CKr": None}
 
     def _init_receiver_session(self, name: str) -> None:
         if name not in self.certs:
             raise ValueError(f"Missing certificate for {name}")
+
+        # The Receiver creates the new Root Chain key for its Root Chain
         rk = compute_dh(self._identity["private"], self.certs[name]["public_key"])
+
         # According to Signal 3.3, Bob uses cert key pair as the initial DHS.
         self.conns[name] = {"DHs": self._identity, "DHr": None, "rk": rk, "CKs": None, "CKr": None }
 
@@ -118,3 +144,20 @@ class MessengerClient:
         header, ciphertext = message
         plaintext = ""
         return plaintext
+
+    def gov_wrap(self, message_key: str) -> tuple[bytes, tuple[bytes, bytes], bytes]:
+        # Generate a new key pair: r and g^r
+        gov_pair = generate_eg()
+
+        # compute the shared secret: shared_key = g^(d_gov * r) = pow(self.gov_public_key, r)
+        gov_key = compute_dh(gov_pair["private"], self.gov_public_key)
+
+        # turn the shared secret to AES key: converted_shared_key = hmac_to_aes_key(shared_key, gov_encryption_data_str)
+        shared_key = hmac_to_aes_key(gov_key, gov_encryption_data_str)
+
+        # encrypt the message key with the AES key: ciphertext = c_gov = encrypt_with_gcm(key = converted_shared_key, plaintext = mk, iv = gen_random_salt())
+        v_gov = gov_pair["public"]
+        iv_gov = gen_random_salt()
+        c_gov = encrypt_with_gcm(key = shared_key, plaintext = message_key, iv = iv_gov)
+ 
+        return v_gov, c_gov, iv_gov
