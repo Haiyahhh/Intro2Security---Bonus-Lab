@@ -1,0 +1,10 @@
+# python3 presentation/slides/evidence/limits_check.py ../ratchet-v3/src
+# ref: v3 (1a8c97f)
+m1: m1
+tampered m2 rejected: ValueError MAC check failed
+m3: m3
+x2 before x1: ValueError MAC check failed
+y1: y1
+forged key rejected: MAC check failed
+y3 after forged key: MAC check failed
+y4 after forged key: MAC check failed
