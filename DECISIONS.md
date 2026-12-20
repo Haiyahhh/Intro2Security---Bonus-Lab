@@ -66,6 +66,8 @@ Quyết định cũ không sửa hay xoá; quyết định mới thay thế thì
 
 2026-12-20 | Hoàng | Experiment để kiểm tra lúc phát triển (E02–E05) mỗi cái một folder `experiments/E<NN>_<tên>/` gồm script và ảnh chụp `test<k>_src.png` / `test<k>_res.png`; các experiment bảo mật trong roadmap (E02–E10 cũ) đánh số tiếp từ E06 | Giáo viên yêu cầu code/lệnh kiểm tra ngoài bộ test gốc kèm ảnh chụp kết quả; giữ ID không trùng. Nguồn: H20, H21
 
+2026-12-20 | Hoàng | Đính chính dòng `gov_wrap` ngày 2026-12-20 ở trên: lỗi `.hex()` **không** nằm trong PR #5 (tag `v2.1`). Bản trong PR #5 mã hoá đúng `message_key` (bytes); `.hex()` chỉ có trong working copy chưa commit khi nối `gov_wrap` vào `send_message` trên `hoang/sending-receiving`, và đã được sửa trước commit `22f99d1` | Kiểm tra bằng `git show v2.1:src/messenger.py` (dòng `c_gov = encrypt_with_gcm(key = shared_key, plaintext = message_key, iv = iv_gov)`); dòng cũ do AI soạn nhầm. Nguồn: H23, H29
+
 ## Chênh lệch giữa kế hoạch và repo
 
 Đối chiếu roadmap, `WORKFLOW.md` và repo thật, cập nhật ngày 2026-12-20. Tag đã push không sửa lại; chênh lệch được ghi ở đây và giải thích trong slide journey.
@@ -74,7 +76,7 @@ Quyết định cũ không sửa hay xoá; quyết định mới thay thế thì
 |:--|:--|:--|:--|:--|
 | 1 | Tag `v1` | Annotated tag sau khi xong certificates, pass test 1, 6, 11; khởi tạo session làm sau `v1` | Lightweight tag trên merge commit của PR #3 (`c8ec44a`), message là message của merge commit; gồm cả certificates lẫn khởi tạo session; pass test 1, 6, 11 | Giữ tag. `v1` = certificates + khởi tạo session |
 | 2 | Tag `v2` | Một symmetric chain một chiều, chưa DH ratchet; pass các test một chiều (2, 3, 9); tag tối thứ Bảy | Merge commit của PR #4 (`f888260`): chỉ có `kdf_ck`, `kdf_rk` (thiếu `self`, chưa được gọi); pass test 1, 6, 11 như message của tag ghi; tag ngày Chủ nhật | Giữ tag. Bỏ qua bước "chain một chiều", đi thẳng lên DH ratchet đầy đủ ở `v3` |
-| 3 | `gov_wrap` | Viết riêng ngày thứ Bảy trên `hoang/gov`, nối vào `send_message` ngày Chủ nhật; không có tag riêng, nằm trong `v3` | Branch `hoang/government`, PR #5 mở Chủ nhật, merge sau `v2` → tag `v2.1`; bản trong PR #5 mã hoá `mk.hex()` (sai), được sửa trên `hoang/sending-receiving` | Thứ tự viết đúng kế hoạch; chỉ thêm tag `v2.1`. Lỗi `.hex()` là một bước journey |
+| 3 | `gov_wrap` | Viết riêng ngày thứ Bảy trên `hoang/gov`, nối vào `send_message` ngày Chủ nhật; không có tag riêng, nằm trong `v3` | Branch `hoang/government`, PR #5 mở Chủ nhật, merge sau `v2` → tag `v2.1`; bản trong PR #5 mã hoá đúng `mk` (bytes); lỗi `.hex()` chỉ xuất hiện trong working copy khi nối vào `send_message` và được sửa trước khi commit (đính chính ngày 2026-12-20) | Thứ tự viết đúng kế hoạch; chỉ thêm tag `v2.1`. Lỗi `.hex()` là một bước journey |
 | 4 | `send_message`, `receive_message` | Hoài Anh viết trên branch `ratchet`, Uy pair | Hoàng viết trên `hoang/sending-receiving` | Đã ghi quyết định ngày 2026-12-20 |
 | 5 | Tag `v3` | Tag trên `main` sau khi merge; pass test 1–16 | Tag trên commit cuối của `hoang/sending-receiving` khi mở PR; pass test 1–18 | Đã ghi quyết định ngày 2026-12-20 |
 | 6 | Key root key trong state | `RK` (quyết định state 2026-12-19) | Code của Uy và dòng quyết định của Uy dùng `"rk"`; `v3` đổi thành `"RK"` | Đã ghi quyết định đổi tên ngày 2026-12-20 |
