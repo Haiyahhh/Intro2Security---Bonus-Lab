@@ -1,0 +1,5 @@
+# python3 experiments/E05_conversation/E05_conversation.py ../ratchet-v3/src
+# ref: v3 (1a8c97f), script from main
+True
+True
+True

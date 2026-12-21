@@ -1,0 +1,210 @@
+# git worktree add ../ratchet-v2 v2 && cd ../ratchet-v2/tests && python3 test_messenger.py
+# ref: v2 (f888260), run 2026-12-20 22:04 GMT+7
+======================================================================
+ERROR: test_02_gen_encrypted_message (__main__.TestFramework.test_02_gen_encrypted_message)
+Test: Alice successfully sent a message
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-v2/tests/test_messenger.py", line 70, in test_02_gen_encrypted_message
+    self.alice.send_message("bob", "Hello, Bob")
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "../ratchet-v2/src/messenger.py", line 120, in send_message
+    raise NotImplementedError("not implemented!")
+NotImplementedError: not implemented!
+
+======================================================================
+ERROR: test_03_receive_encrypted_message (__main__.TestFramework.test_03_receive_encrypted_message)
+Test: Bob successfully decrypted message
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-v2/tests/test_messenger.py", line 84, in test_03_receive_encrypted_message
+    ciphertext = self.alice.send_message("bob", message)
+  File "../ratchet-v2/src/messenger.py", line 120, in send_message
+    raise NotImplementedError("not implemented!")
+NotImplementedError: not implemented!
+
+======================================================================
+ERROR: test_04_conversation (__main__.TestFramework.test_04_conversation)
+Test: Alice and Bob can have a conversation
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-v2/tests/test_messenger.py", line 100, in test_04_conversation
+    ciphertext_from_alice = self.alice.send_message("bob", message_from_alice)
+  File "../ratchet-v2/src/messenger.py", line 120, in send_message
+    raise NotImplementedError("not implemented!")
+NotImplementedError: not implemented!
+
+======================================================================
+ERROR: test_05_government_can_decrypt (__main__.TestFramework.test_05_government_can_decrypt)
+Test: Government can decrypt message from Alice to Bob
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-v2/tests/test_messenger.py", line 125, in test_05_government_can_decrypt
+    ciphertext = self.alice.send_message("bob", message)
+  File "../ratchet-v2/src/messenger.py", line 120, in send_message
+    raise NotImplementedError("not implemented!")
+NotImplementedError: not implemented!
+
+======================================================================
+ERROR: test_07_message_replay_attack_detected (__main__.TestFramework.test_07_message_replay_attack_detected)
+Test: Message replay attacks are detected
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-v2/tests/test_messenger.py", line 153, in test_07_message_replay_attack_detected
+    ciphertext = self.alice.send_message("bob", message)
+  File "../ratchet-v2/src/messenger.py", line 120, in send_message
+    raise NotImplementedError("not implemented!")
+NotImplementedError: not implemented!
+
+======================================================================
+ERROR: test_08_alice_reject_messages_not_intended_recipient (__main__.TestFramework.test_08_alice_reject_messages_not_intended_recipient)
+Test: Alice rejects messages where she is not the intended recipient
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-v2/tests/test_messenger.py", line 171, in test_08_alice_reject_messages_not_intended_recipient
+    ciphertext = self.bob.send_message("claire", message)
+  File "../ratchet-v2/src/messenger.py", line 120, in send_message
+    raise NotImplementedError("not implemented!")
+NotImplementedError: not implemented!
+
+======================================================================
+ERROR: test_09_alice_send_bob_stream_messages_with_no_response (__main__.TestFramework.test_09_alice_send_bob_stream_messages_with_no_response)
+Test: Alice can send Bob several messages with no response
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-v2/tests/test_messenger.py", line 186, in test_09_alice_send_bob_stream_messages_with_no_response
+    ciphertext = self.alice.send_message("bob", message)
+  File "../ratchet-v2/src/messenger.py", line 120, in send_message
+    raise NotImplementedError("not implemented!")
+NotImplementedError: not implemented!
+
+======================================================================
+ERROR: test_10_alice_send_bob_stream_messages_with_infrequent_response (__main__.TestFramework.test_10_alice_send_bob_stream_messages_with_infrequent_response)
+Test: Alice can send Bob several messages with infrequent response
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-v2/tests/test_messenger.py", line 215, in test_10_alice_send_bob_stream_messages_with_infrequent_response
+    ciphertext = self.alice.send_message("bob", message)
+  File "../ratchet-v2/src/messenger.py", line 120, in send_message
+    raise NotImplementedError("not implemented!")
+NotImplementedError: not implemented!
+
+======================================================================
+ERROR: test_12_alice_send_messages_multiple_parties (__main__.TestFramework.test_12_alice_send_messages_multiple_parties)
+Test: Alice can send messages to several people
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-v2/tests/test_messenger.py", line 251, in test_12_alice_send_messages_multiple_parties
+    ciphertext = self.alice.send_message("bob", message)
+  File "../ratchet-v2/src/messenger.py", line 120, in send_message
+    raise NotImplementedError("not implemented!")
+NotImplementedError: not implemented!
+
+======================================================================
+ERROR: test_13_alice_receive_messages_multiple_parties (__main__.TestFramework.test_13_alice_receive_messages_multiple_parties)
+Test: Alice can receive messages from several people
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-v2/tests/test_messenger.py", line 274, in test_13_alice_receive_messages_multiple_parties
+    ciphertext = self.bob.send_message("alice", message)
+  File "../ratchet-v2/src/messenger.py", line 120, in send_message
+    raise NotImplementedError("not implemented!")
+NotImplementedError: not implemented!
+
+======================================================================
+ERROR: test_14_alice_initiate_convo_as_first_sender_another_as_first_receiver (__main__.TestFramework.test_14_alice_initiate_convo_as_first_sender_another_as_first_receiver)
+Test: Alice can start a convo and can receive a convo
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-v2/tests/test_messenger.py", line 297, in test_14_alice_initiate_convo_as_first_sender_another_as_first_receiver
+    ciphertext = self.alice.send_message("bob", message)
+  File "../ratchet-v2/src/messenger.py", line 120, in send_message
+    raise NotImplementedError("not implemented!")
+NotImplementedError: not implemented!
+
+======================================================================
+ERROR: test_15_alice_can_have_multiple_simultaneous_convos (__main__.TestFramework.test_15_alice_can_have_multiple_simultaneous_convos)
+Test: Alice can have several simultaneous conversations
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-v2/tests/test_messenger.py", line 324, in test_15_alice_can_have_multiple_simultaneous_convos
+    ciphertext = self.alice.send_message("bob", message)
+  File "../ratchet-v2/src/messenger.py", line 120, in send_message
+    raise NotImplementedError("not implemented!")
+NotImplementedError: not implemented!
+
+======================================================================
+ERROR: test_16_gov_can_decrypt_simultaneous_convos (__main__.TestFramework.test_16_gov_can_decrypt_simultaneous_convos)
+Test: Government can decrypt several simultaneous conversations
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-v2/tests/test_messenger.py", line 379, in test_16_gov_can_decrypt_simultaneous_convos
+    ciphertext = self.alice.send_message("bob", message)
+  File "../ratchet-v2/src/messenger.py", line 120, in send_message
+    raise NotImplementedError("not implemented!")
+NotImplementedError: not implemented!
+
+======================================================================
+ERROR: test_17_handles_shuffled_messages_in_single_stream (__main__.TestFramework.test_17_handles_shuffled_messages_in_single_stream)
+EXTRA CREDIT
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-v2/tests/test_messenger.py", line 423, in test_17_handles_shuffled_messages_in_single_stream
+    ciphertext1 = self.alice.send_message("bob", message1)
+  File "../ratchet-v2/src/messenger.py", line 120, in send_message
+    raise NotImplementedError("not implemented!")
+NotImplementedError: not implemented!
+
+======================================================================
+ERROR: test_18_handles_where_shuffling_occurs_around_DH_ratchet_steps (__main__.TestFramework.test_18_handles_where_shuffling_occurs_around_DH_ratchet_steps)
+EXTRA CREDIT
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-v2/tests/test_messenger.py", line 449, in test_18_handles_where_shuffling_occurs_around_DH_ratchet_steps
+    ciphertext1 = self.alice.send_message("bob", message1)
+  File "../ratchet-v2/src/messenger.py", line 120, in send_message
+    raise NotImplementedError("not implemented!")
+NotImplementedError: not implemented!
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.337s
+
+FAILED (errors=15)
+
+1) Test passed: Alice successfully received Bob's certificate.
+
+6) Test passed: Invalid certificates are rejected.
+
+11) Test passed: Alice can receive several certificates.
+
+Some tests failed. Failures: 0, Errors: 15

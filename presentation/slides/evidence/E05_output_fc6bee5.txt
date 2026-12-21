@@ -1,0 +1,17 @@
+# python3 experiments/E05_conversation/E05_conversation.py ../ratchet-fc6bee5/src
+# ref: fc6bee5 (fc6bee5), script from main
+True
+True
+Traceback (most recent call last):
+  File "./experiments/E05_conversation/E05_conversation.py", line 59, in <module>
+    plaintext_from_bob_2 = alice.receive_message("bob", ciphertext_from_bob_2)
+  File "../ratchet-fc6bee5/src/messenger.py", line 215, in receive_message
+    plaintext = decrypt_with_gcm(mk, ciphertext, header["receiver_iv"], str(header))
+  File "../ratchet-fc6bee5/src/lib.py", line 125, in decrypt_with_gcm
+    plaintext = cipher.decrypt_and_verify(*ciphertext_info)
+  File "./.venv/lib/python3.13/site-packages/Crypto/Cipher/_mode_gcm.py", line 567, in decrypt_and_verify
+    self.verify(received_mac_tag)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.13/site-packages/Crypto/Cipher/_mode_gcm.py", line 508, in verify
+    raise ValueError("MAC check failed")
+ValueError: MAC check failed

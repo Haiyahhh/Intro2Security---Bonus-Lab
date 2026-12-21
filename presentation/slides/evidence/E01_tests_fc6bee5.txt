@@ -1,0 +1,152 @@
+# git worktree add ../ratchet-fc6bee5 fc6bee5 && cd ../ratchet-fc6bee5/tests && python3 test_messenger.py
+# ref: fc6bee5 (fc6bee5), run 2026-12-20 22:04 GMT+7
+======================================================================
+ERROR: test_04_conversation (__main__.TestFramework.test_04_conversation)
+Test: Alice and Bob can have a conversation
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-fc6bee5/tests/test_messenger.py", line 111, in test_04_conversation
+    plaintext_from_bob_2 = self.alice.receive_message("bob", ciphertext_from_bob_2)
+  File "../ratchet-fc6bee5/src/messenger.py", line 215, in receive_message
+    plaintext = decrypt_with_gcm(mk, ciphertext, header["receiver_iv"], str(header))
+  File "../ratchet-fc6bee5/src/lib.py", line 125, in decrypt_with_gcm
+    plaintext = cipher.decrypt_and_verify(*ciphertext_info)
+  File "./.venv/lib/python3.13/site-packages/Crypto/Cipher/_mode_gcm.py", line 567, in decrypt_and_verify
+    self.verify(received_mac_tag)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.13/site-packages/Crypto/Cipher/_mode_gcm.py", line 508, in verify
+    raise ValueError("MAC check failed")
+ValueError: MAC check failed
+
+======================================================================
+ERROR: test_09_alice_send_bob_stream_messages_with_no_response (__main__.TestFramework.test_09_alice_send_bob_stream_messages_with_no_response)
+Test: Alice can send Bob several messages with no response
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-fc6bee5/tests/test_messenger.py", line 191, in test_09_alice_send_bob_stream_messages_with_no_response
+    decrypted_message = self.bob.receive_message("alice", ciphertext)
+  File "../ratchet-fc6bee5/src/messenger.py", line 215, in receive_message
+    plaintext = decrypt_with_gcm(mk, ciphertext, header["receiver_iv"], str(header))
+  File "../ratchet-fc6bee5/src/lib.py", line 125, in decrypt_with_gcm
+    plaintext = cipher.decrypt_and_verify(*ciphertext_info)
+  File "./.venv/lib/python3.13/site-packages/Crypto/Cipher/_mode_gcm.py", line 567, in decrypt_and_verify
+    self.verify(received_mac_tag)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.13/site-packages/Crypto/Cipher/_mode_gcm.py", line 508, in verify
+    raise ValueError("MAC check failed")
+ValueError: MAC check failed
+
+======================================================================
+ERROR: test_10_alice_send_bob_stream_messages_with_infrequent_response (__main__.TestFramework.test_10_alice_send_bob_stream_messages_with_infrequent_response)
+Test: Alice can send Bob several messages with infrequent response
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-fc6bee5/tests/test_messenger.py", line 216, in test_10_alice_send_bob_stream_messages_with_infrequent_response
+    decrypted_message = self.bob.receive_message("alice", ciphertext)
+  File "../ratchet-fc6bee5/src/messenger.py", line 215, in receive_message
+    plaintext = decrypt_with_gcm(mk, ciphertext, header["receiver_iv"], str(header))
+  File "../ratchet-fc6bee5/src/lib.py", line 125, in decrypt_with_gcm
+    plaintext = cipher.decrypt_and_verify(*ciphertext_info)
+  File "./.venv/lib/python3.13/site-packages/Crypto/Cipher/_mode_gcm.py", line 567, in decrypt_and_verify
+    self.verify(received_mac_tag)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.13/site-packages/Crypto/Cipher/_mode_gcm.py", line 508, in verify
+    raise ValueError("MAC check failed")
+ValueError: MAC check failed
+
+======================================================================
+ERROR: test_15_alice_can_have_multiple_simultaneous_convos (__main__.TestFramework.test_15_alice_can_have_multiple_simultaneous_convos)
+Test: Alice can have several simultaneous conversations
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-fc6bee5/tests/test_messenger.py", line 349, in test_15_alice_can_have_multiple_simultaneous_convos
+    decrypted_message = self.alice.receive_message("bob", ciphertext)
+  File "../ratchet-fc6bee5/src/messenger.py", line 215, in receive_message
+    plaintext = decrypt_with_gcm(mk, ciphertext, header["receiver_iv"], str(header))
+  File "../ratchet-fc6bee5/src/lib.py", line 125, in decrypt_with_gcm
+    plaintext = cipher.decrypt_and_verify(*ciphertext_info)
+  File "./.venv/lib/python3.13/site-packages/Crypto/Cipher/_mode_gcm.py", line 567, in decrypt_and_verify
+    self.verify(received_mac_tag)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.13/site-packages/Crypto/Cipher/_mode_gcm.py", line 508, in verify
+    raise ValueError("MAC check failed")
+ValueError: MAC check failed
+
+======================================================================
+ERROR: test_17_handles_shuffled_messages_in_single_stream (__main__.TestFramework.test_17_handles_shuffled_messages_in_single_stream)
+EXTRA CREDIT
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-fc6bee5/tests/test_messenger.py", line 430, in test_17_handles_shuffled_messages_in_single_stream
+    result2 = self.bob.receive_message("alice", ciphertext2)
+  File "../ratchet-fc6bee5/src/messenger.py", line 215, in receive_message
+    plaintext = decrypt_with_gcm(mk, ciphertext, header["receiver_iv"], str(header))
+  File "../ratchet-fc6bee5/src/lib.py", line 125, in decrypt_with_gcm
+    plaintext = cipher.decrypt_and_verify(*ciphertext_info)
+  File "./.venv/lib/python3.13/site-packages/Crypto/Cipher/_mode_gcm.py", line 567, in decrypt_and_verify
+    self.verify(received_mac_tag)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.13/site-packages/Crypto/Cipher/_mode_gcm.py", line 508, in verify
+    raise ValueError("MAC check failed")
+ValueError: MAC check failed
+
+======================================================================
+ERROR: test_18_handles_where_shuffling_occurs_around_DH_ratchet_steps (__main__.TestFramework.test_18_handles_where_shuffling_occurs_around_DH_ratchet_steps)
+EXTRA CREDIT
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./.venv/lib/python3.13/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "../ratchet-fc6bee5/tests/test_messenger.py", line 460, in test_18_handles_where_shuffling_occurs_around_DH_ratchet_steps
+    result2 = self.bob.receive_message("alice", ciphertext2)
+  File "../ratchet-fc6bee5/src/messenger.py", line 215, in receive_message
+    plaintext = decrypt_with_gcm(mk, ciphertext, header["receiver_iv"], str(header))
+  File "../ratchet-fc6bee5/src/lib.py", line 125, in decrypt_with_gcm
+    plaintext = cipher.decrypt_and_verify(*ciphertext_info)
+  File "./.venv/lib/python3.13/site-packages/Crypto/Cipher/_mode_gcm.py", line 567, in decrypt_and_verify
+    self.verify(received_mac_tag)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "./.venv/lib/python3.13/site-packages/Crypto/Cipher/_mode_gcm.py", line 508, in verify
+    raise ValueError("MAC check failed")
+ValueError: MAC check failed
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.093s
+
+FAILED (errors=6)
+
+1) Test passed: Alice successfully received Bob's certificate.
+
+2) Test passed: Alice successfully sent a message.
+
+3) Test passed: Bob successfully decrypted message.
+
+5) Test passed: Government can decrypt message from Alice to Bob.
+
+6) Test passed: Invalid certificates are rejected.
+
+7) Test passed: Message replay attacks are detected.
+
+8) Test passed: Alice rejects messages where she is not the intended recipient.
+
+11) Test passed: Alice can receive several certificates.
+
+12) Test passed: Alice can send messages to several people.
+
+13) Test passed: Alice can receive messages from several people.
+
+14) Test passed: Alice can start a convo and can receive a convo.
+
+16) Test passed: Government can decrypt several simultaneous conversations.
+
+Some tests failed. Failures: 0, Errors: 6
