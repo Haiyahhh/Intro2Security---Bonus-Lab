@@ -44,3 +44,5 @@ git worktree remove ../ratchet-v1
 |:--|:--|:--|:--|:--|
 | E01 | Bộ test gốc ở mỗi tag | tất cả | `cd tests && python3 test_messenger.py` | `E01_tests_<tag>.txt` |
 | E02 | `send_message` một mình: Alice gửi một message, government giải mã lại. Đúng thì in ra `message key length: 32` và `decrypted: hello bob` | `send_message`, `gov_wrap`, `kdf_ck` | `python3 experiments/E02_send_message.py [src]` | chưa chạy |
+| E06 | Tạo và xác thực certificate (hợp lệ + giả mạo). Đúng thì in ra `cert fields: ['public_key', 'username']`, `has private key: False`, `stored bob cert: True`, `tampered cert rejected: Tampering detected!` | `generate_certificate`, `receive_certificate` | `python3 experiments/E06_certificates/E06_certificates.py [src]` | `E06_certificates/E06_output_v3.txt` |
+| E07 | Khởi tạo session cho sender và receiver đầu tiên (Signal spec 3.3) và đối chiếu khóa sau bước DH đầu tiên. Đúng thì cả 5 dòng đều in `True` | `_init_sender_session`, `_init_receiver_session` | `python3 experiments/E07_session_init/E07_session_init.py [src]` | `E07_session_init/E07_output_v3.txt` |

@@ -1,0 +1,5 @@
+# Command: python experiments/E06_certificates/E06_certificates.py (fixed: v3)
+cert fields: ['public_key', 'username']
+has private key: False
+stored bob cert: True
+tampered cert rejected: Tampering detected!

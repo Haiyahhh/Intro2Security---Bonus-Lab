@@ -1,0 +1,20 @@
+# Command: python experiments/E06_certificates/E06_certificates.py (reproduced bug U01: missing '!')
+cert fields: ['public_key', 'username']
+has private key: False
+stored bob cert: True
+tampered cert rejected: Tampering detected
+Traceback (most recent call last):
+  File "D:\HUST\Study\3rd year\ATTT\Intro2Security---Bonus-Lab\experiments\E06_certificates\E06_certificates.py", line 23, in <module>
+    alice.receive_certificate(tampered, bob_sig)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\HUST\Study\3rd year\ATTT\Intro2Security---Bonus-Lab\src\messenger.py", line 99, in receive_certificate
+    raise ValueError("Tampering detected")
+ValueError: Tampering detected
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\HUST\Study\3rd year\ATTT\Intro2Security---Bonus-Lab\experiments\E06_certificates\E06_certificates.py", line 27, in <module>
+    assert str(e) == "Tampering detected!", f"expected 'Tampering detected!', got {str(e)!r}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: expected 'Tampering detected!', got 'Tampering detected'
