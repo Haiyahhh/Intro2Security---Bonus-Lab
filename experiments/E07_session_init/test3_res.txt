@@ -1,0 +1,6 @@
+# Command: python experiments/E07_session_init/E07_session_init.py (fixed: v3)
+alice fresh DHs: True
+bob reuses cert DHs: True
+bob initial DHr is None: True
+RK matches: True
+CKs/CKr matches: True

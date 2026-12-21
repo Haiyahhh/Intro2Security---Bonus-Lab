@@ -1,0 +1,9 @@
+# Command: python experiments/E07_session_init/E07_session_init.py (reproduced bug v1: lowercase 'rk' vs 'RK')
+alice fresh DHs: True
+bob reuses cert DHs: True
+bob initial DHr is None: True
+Traceback (most recent call last):
+  File "D:\HUST\Study\3rd year\ATTT\Intro2Security---Bonus-Lab\experiments\E07_session_init\E07_session_init.py", line 27, in <module>
+    rk_bob, ckr_bob = hkdf(dh_bob, b_conn["RK"], "ratchet")
+                                   ~~~~~~^^^^^^
+KeyError: 'RK'
