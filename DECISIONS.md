@@ -84,6 +84,11 @@ Quyết định cũ không sửa hay xoá; quyết định mới thay thế thì
 | 10 | Người thuyết trình | Bảng chia vai trong roadmap: Uy Part 1, Hoài Anh Part 2 | Quyết định ngày 2026-12-19 và bảng slides trong roadmap: Hoài Anh Part 1, Uy Part 2 | Theo quyết định ngày 2026-12-19 |
 | 11 | Test 17, 18 (bonus) | Có thể pass mà không cần bonus vì message vẫn đến đúng thứ tự | Pass ở `v3` mà chưa làm skipped message keys | Đúng như roadmap dự đoán; bonus cần out-of-order test tự viết |
 
+## 2026-12-20 (Chủ nhật)
+
+2026-12-20 | Uy | Tạo script experiment độc lập `experiments/task_a.py` kiểm tra riêng phần Task A (7 checks: format cert, verify/store cert, 5 case giả mạo `ValueError("Tampering detected!")`, thiếu cert khi init session, state sender/receiver, khớp khóa `rk` & `CKs`/`CKr`, ratchet key mới mỗi session); nhận `src` qua `sys.argv[1]` | Kiểm chứng Task A trước khi Hoài Anh merge `send_message`/`receive_message`; tuân quy ước `git worktree` trong `WORKFLOW.md`. Nguồn: U19, U20
+
+
 ## Chưa chốt
 
 - ~~Thứ tự argument của `hkdf`~~: đã thống nhất `hkdf(dh_output, rk, "ratchet")` (dòng của Uy và Hoài Anh ngày 2026-12-19, 2026-12-20).
