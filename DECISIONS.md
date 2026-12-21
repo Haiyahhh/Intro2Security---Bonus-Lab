@@ -68,6 +68,18 @@ Quyết định cũ không sửa hay xoá; quyết định mới thay thế thì
 
 2026-12-20 | Hoàng | Đính chính dòng `gov_wrap` ngày 2026-12-20 ở trên: lỗi `.hex()` **không** nằm trong PR #5 (tag `v2.1`). Bản trong PR #5 mã hoá đúng `message_key` (bytes); `.hex()` chỉ có trong working copy chưa commit khi nối `gov_wrap` vào `send_message` trên `hoang/sending-receiving`, và đã được sửa trước commit `22f99d1` | Kiểm tra bằng `git show v2.1:src/messenger.py` (dòng `c_gov = encrypt_with_gcm(key = shared_key, plaintext = message_key, iv = iv_gov)`); dòng cũ do AI soạn nhầm. Nguồn: H23, H29
 
+2026-12-20 | Hoàng | Phần mở đầu (title, ai làm gì, dàn ý 3 phần; slide 0.1–0.3, 0:45) do Hoàng nói thay Hoài Anh; Hoài Anh giữ Part 1 (bài toán, slide 1.1–1.3, 2:30), Uy Part 2 (7:00), Hoàng Part 3 + kết (4:00); tổng 14:15. Bổ sung dòng "Người thuyết trình" ngày 2026-12-19 | Hoàng là nhóm trưởng nên mở đầu bài thuyết trình. Nguồn: H32
+
+2026-12-20 | Hoàng | Script thuyết trình viết theo từng slide, mỗi người tự viết phần mình trên khung chung trong `presentation/script/` (`README.md` + một file mỗi phần: người nói, thời gian, số từ tối đa, nội dung bắt buộc, evidence); slides chỉ được generate ở bước cuối bởi Hoàng (cùng Claude) từ các file script | Giữ format và style slide thống nhất giữa ba phần; roadmap chỉ ghi "slides bản nháp" ngày thứ Hai mà không nói ai làm và làm theo cách nào. Nguồn: H31
+
+2026-12-20 | Hoàng | Tag `v2.2` (đặt sau) cho commit `fc6bee5` trên `hoang/sending-receiving`: `send_message`, `receive_message`, `gov_wrap` đã nối vào; `receive_message` còn so header key với `DHs` nên ratchet ở mọi message; pass 12/18 (fail 4, 9, 10, 15, 17, 18) | Experiment E04, E05 chạy trên commit này và nó là bước giữa step 4 (lỗi `.hex()`) và step 5 (sửa `DHr`); trên slide dùng tên tag dễ hiểu hơn mã hash. Nguồn: H33
+
+2026-12-20 | Hoàng | Không làm bonus (skipped message keys). Trên slide và trong script nói rõ: test 17, 18 vẫn pass ở `v3` vì hai test này không bao giờ giao một message trước message cũ hơn của cùng chain (test 17 nhận 1, 2, 3 đúng thứ tự; test 18 message 2 vẫn là key kế tiếp trên receiving chain cũ của Bob sau DH ratchet); trường hợp out-of-order thật (message 2 trước message 1) fail ở `v3` | Giữ đúng sự thật khi chạy test, đồng thời giải thích được trong oral defense. Nguồn: H33, `presentation/slides/evidence/limits_check_output_v3.txt`, bảng mục 11 bên dưới
+
+2026-12-20 | Hoàng | Chia lại người nói để chỉ đổi người 3 lần (Hoàng → Hoài Anh → Uy → Hoàng): Hoàng mở đầu (0.1–0.3, 0:45); Hoài Anh Part 1 (1.1–1.3) và đầu Part 2 (2.1 How we worked, 2.2 Version map), 3:40; Uy Part 2 từ 2.3 First version đến 2.10 Experiments (các step 1–5, AI sai), 4:50; Hoàng 2.11 How our prompts changed và Part 3, 4:35; tổng 13:50. Thay dòng chia thời gian ngày 2026-12-20 ở trên (Hoài Anh 2:30, Uy 7:00) | Phần của Uy quá nặng (11 slide, 7:00); chia theo người viết code sẽ phải đổi người 4–6 lần và Hoàng nói tới 6:50–8:45, nên ưu tiên ít lần đổi người trên sân khấu. Nguồn: H34
+
+2026-12-20 | Hoàng | Hoàng nói từ slide 2.9 (When the AI was wrong) trở đi: 2.9, 2.10 Experiments, 2.11 và Part 3 (5:55); Uy nói 2.3–2.8 (first version và step 1–5, 3:50). Vẫn đổi người 3 lần; tổng 13:50. Thay phần chia của Uy và Hoàng trong dòng chia người nói ngay trên | Giảm thêm phần của Uy; các dòng trong slide AI sai là prompt của Hoàng (H20, H21, P13) và bảng experiment dẫn sang phần limits mà Hoàng nói. Nguồn: H35
+
 ## Chênh lệch giữa kế hoạch và repo
 
 Đối chiếu roadmap, `WORKFLOW.md` và repo thật, cập nhật ngày 2026-12-20. Tag đã push không sửa lại; chênh lệch được ghi ở đây và giải thích trong slide journey.
@@ -83,7 +95,7 @@ Quyết định cũ không sửa hay xoá; quyết định mới thay thế thì
 | 7 | `kdf_ck`, `kdf_rk` | Một bản mỗi hàm | `messenger.py` có hai bản: bản của PR #4 ở đầu class (thiếu `self`) và bản có `self` ở cuối class; Python dùng bản ở cuối | Dọn ở `v4`: giữ một bản, có `self` (cần Hoài Anh đồng ý) |
 | 8 | Chỗ đặt file prompt | `prompts/U01.md`, `A01.md`, `H01.md` (phẳng) | Mỗi người một folder (`prompts/Uy/`, `prompts/Hoai Anh/`, `prompts/Hoang/`), prompt chung ở `prompts/Planning Prompts/` | `WORKFLOW.md` đã cập nhật theo thực tế |
 | 9 | Experiments | File phẳng `E<NN>_name.py` + `E<NN>_output.txt`; E02–E10 là experiment bảo mật | Folder theo experiment kèm ảnh chụp; E02–E05 là test phát triển (send, receive, gov wrap, conversation); comment đầu file E03 ghi nhầm "E02" | Đã ghi quyết định ngày 2026-12-20; `experiments/README.md` cần cập nhật theo cấu trúc folder |
-| 10 | Người thuyết trình | Bảng chia vai trong roadmap: Uy Part 1, Hoài Anh Part 2 | Quyết định ngày 2026-12-19 và bảng slides trong roadmap: Hoài Anh Part 1, Uy Part 2 | Theo quyết định ngày 2026-12-19 |
+| 10 | Người thuyết trình | Bảng chia vai trong roadmap: Uy Part 1, Hoài Anh Part 2 | Quyết định ngày 2026-12-19 và bảng slides trong roadmap: Hoài Anh Part 1, Uy Part 2; từ 2026-12-20: Hoàng mở đầu, Hoài Anh Part 1 + đầu Part 2, Uy phần chính Part 2, Hoàng cuối Part 2 + Part 3 (3 lần đổi người) | Theo quyết định ngày 2026-12-19 và 2026-12-20 |
 | 11 | Test 17, 18 (bonus) | Có thể pass mà không cần bonus vì message vẫn đến đúng thứ tự | Pass ở `v3` mà chưa làm skipped message keys | Đúng như roadmap dự đoán; bonus cần out-of-order test tự viết |
 
 ## Chưa chốt
