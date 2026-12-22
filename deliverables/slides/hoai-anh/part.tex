@@ -1,0 +1,219 @@
+% Double Ratchet Chat -- Hoài Anh's slides: Part 1 (1.1a-g, 1.3). Slides 2.1 and 2.2 moved to Uy on 21/12 (H76).
+% Script: deliverables/script/part1_hoai-anh.md. Preamble copied from hoang/slides.tex (see ../HOWTO.md).
+% Build: cd deliverables/slides/hoai-anh && pdflatex slides.tex && pdflatex slides.tex
+%
+% No images: the diagrams are TikZ figures of the concepts, not pictures of code or output.
+
+% =================================================================
+% PART 1: THE PROBLEM (1.1-1.3)
+% =================================================================
+\sectionslide{Part 1: The Problem}{The problem and our design}{}
+\setpart{Part 1: The Problem}
+
+% 1.1a
+\begin{frame}{Chatting through a server we do not trust}
+  \vspace{0.3cm}
+  \centering
+  \begin{tikzpicture}
+    \node[box, minimum width=2.2cm, minimum height=1cm] (A) at (0,0) {\bfseries Alice's phone};
+    \node[box=muted, minimum width=2.2cm, minimum height=1cm] (S) at (5.6,0) {\bfseries Server};
+    \node[box, minimum width=2.2cm, minimum height=1cm] (B) at (11.2,0) {\bfseries Bob's phone};
+    \draw[arr] (A) -- node[above, font=\small] {ciphertext} (S);
+    \draw[arr] (S) -- node[above, font=\small] {ciphertext} (B);
+    \node[box=okgreen, below=0.35cm of A, font=\small] {key};
+    \node[box=okgreen, below=0.35cm of B, font=\small] {key};
+    \node[draw=badred, fill=softred, rounded corners=2pt, align=center, font=\small, text=badred,
+          above=0.45cm of S] (X) {\bfseries Attacker};
+    \draw[arr, color=badred, dashed] (X) -- (S);
+    \node[font=\small, text=badred, align=center, below=0.35cm of S] {reads every ciphertext\\changes, replays, redirects messages};
+  \end{tikzpicture}
+
+  \vspace{0.4cm}
+  \begin{itemize}
+    \setlength{\itemsep}{0.12cm}
+    \item \textbf{End-to-end encryption}: only the two phones hold the keys; the server only passes ciphertext along
+    \item The attacker cannot read the messages, but can still tamper with them, so every message must also detect changes
+  \end{itemize}
+\end{frame}
+
+% 1.1b
+\begin{frame}{One key for every message?}
+  \vspace{0.3cm}
+  \centering
+  \begin{tikzpicture}
+    \foreach \i in {1,...,6} {
+      \node[draw=badred, fill=softred, rounded corners=2pt, minimum width=1.5cm, minimum height=0.8cm,
+            font=\small] (m\i) at ({(\i-1)*2.2},0) {msg \i};
+      \node[font=\scriptsize\ttfamily, below=0.05cm of m\i] {key K};
+    }
+    \draw[badred, very thick, dashed] (5.5,-1.1) -- (5.5,1.1);
+    \node[font=\small\bfseries, text=badred, above] at (5.5,1.1) {phone hacked: K stolen};
+    \node[font=\small, text=muted, anchor=north] at (2.2,-1.15) {before};
+    \node[font=\small, text=muted, anchor=north] at (8.8,-1.15) {after};
+  \end{tikzpicture}
+
+  \vspace{0.4cm}
+  \begin{itemize}
+    \setlength{\itemsep}{0.12cm}
+    \item Phones get hacked: we assume the attacker steals \textbf{every key on one phone} at some moment
+    \item With one fixed key, a single theft opens the \textbf{whole conversation}, before and after
+    \item So the key must \textbf{change with every message}, but it is never sent
+  \end{itemize}
+\end{frame}
+
+% 1.1c
+\begin{frame}{What is a ratchet?}
+  \vspace{0.15cm}
+  \begin{itemize}
+    \setlength{\itemsep}{0.12cm}
+    \item A \textbf{ratchet} is a wheel with a catch: it turns forward, never back
+    \item A \textbf{key ratchet}: the next key comes from the current one through a \textbf{KDF} (key derivation function), a one-way function: easy forward, impossible backward
+  \end{itemize}
+
+  \vspace{0.35cm}
+  \centering
+  \begin{tikzpicture}
+    \node[box] (c1) at (0,0) {chain key 1};
+    \node[kdf] (k1) at (2.9,0) {KDF};
+    \node[box] (c2) at (5.6,0) {chain key 2};
+    \node[kdf] (k2) at (8.5,0) {KDF};
+    \node[box] (c3) at (11.2,0) {chain key 3};
+    \draw[arr] (c1) -- (k1); \draw[arr] (k1) -- (c2); \draw[arr] (c2) -- (k2); \draw[arr] (k2) -- (c3);
+    \node[box=hustred] (m1) at (2.9,-1.2) {message key 1};
+    \node[box=hustred] (m2) at (8.5,-1.2) {message key 2};
+    \draw[arr] (k1) -- (m1); \draw[arr] (k2) -- (m2);
+    \draw[arr, dashed, color=badred] (c2.north) to[bend right=35] node[above, font=\small\bfseries, text=badred] {\ding{55} no way back} (c1.north);
+  \end{tikzpicture}
+  \capt{Each step gives one message key (to encrypt one message) and the next chain key.}
+\end{frame}
+
+% 1.1d
+\begin{frame}{Symmetric ratchet: forward secrecy}
+  \vspace{0.3cm}
+  \centering
+  \begin{tikzpicture}
+    \foreach \i/\c in {1/okgreen, 2/okgreen, 3/badred, 4/badred} {
+      \node[box=\c, minimum width=1.9cm] (k\i) at ({(\i-1)*3.4},0) {chain key \i};
+      \node[box=\c, minimum width=1.9cm] (mk\i) at ({(\i-1)*3.4},-1.2) {message \i};
+      \draw[arr] (k\i) -- (mk\i);
+    }
+    \foreach \i/\j in {1/2, 2/3, 3/4} { \draw[arr] (k\i) -- (k\j); }
+    \draw[badred, very thick, dashed] (5.1,-1.8) -- (5.1,0.75);
+    \node[font=\small\bfseries, text=badred, above] at (5.1,0.75) {phone hacked here};
+    \node[font=\small\bfseries, text=okgreen, anchor=north] at (1.7,-1.75) {safe: old keys are deleted};
+    \node[font=\small\bfseries, text=badred, anchor=north] at (8.5,-1.75) {exposed: the attacker can step forward};
+  \end{tikzpicture}
+
+  \vspace{0.45cm}
+  \begin{itemize}
+    \setlength{\itemsep}{0.12cm}
+    \item \textbf{Forward secrecy}: a key stolen today cannot open yesterday's messages
+    \item Not enough alone: with the current chain key, the attacker computes \textbf{every future key}
+  \end{itemize}
+\end{frame}
+
+% 1.1e
+\begin{frame}{DH ratchet: break-in recovery}
+  \vspace{0.3cm}
+  \centering
+  \begin{tikzpicture}
+    \foreach \i/\c in {1/okgreen, 2/okgreen, 3/badred, 4/badred, 5/okgreen, 6/okgreen} {
+      \node[box=\c, minimum width=1.5cm, minimum height=0.75cm] (m\i) at ({(\i-1)*2.25},0) {msg \i};
+    }
+    \draw[badred, very thick, dashed] (3.375,-0.8) -- (3.375,0.9);
+    \node[font=\small\bfseries, text=badred, above] at (3.375,0.9) {phone hacked};
+    \draw[okgreen, very thick] (7.875,-0.8) -- (7.875,0.9);
+    \node[font=\small\bfseries, text=okgreen!70!black, above] at (7.875,0.9) {Bob replies with a new DH key pair};
+  \end{tikzpicture}
+
+  \vspace{0.4cm}
+  \begin{itemize}
+    \setlength{\itemsep}{0.12cm}
+    \item \textbf{Diffie--Hellman (DH)}: two phones agree on a shared secret over an open network, without sending it
+    \item On every reply, a phone makes a \textbf{new DH key pair}; the new secret is mixed into the \textbf{root key}, which starts new chains
+    \item The attacker does not have the new private key, so they are locked out again: \textbf{break-in recovery}
+  \end{itemize}
+\end{frame}
+
+% 1.1f
+\begin{frame}{Both together: the Double Ratchet}
+  \vspace{0.05cm}
+  \centering
+  \begin{tikzpicture}[node distance=0.5cm]
+    \small
+    % root chain (DH ratchet)
+    \node[box] (rk0) at (0,1.9) {RK};
+    \node[kdf] (kr1) at (2.4,1.9) {KDF\_RK};
+    \node[box] (rk1) at (5.2,1.9) {RK$'$};
+    \node[kdf] (kr2) at (8.0,1.9) {KDF\_RK};
+    \node[box] (rk2) at (10.8,1.9) {RK$''$};
+    \node[box=okgreen] (dh1) at (2.4,2.95) {DH output};
+    \node[box=okgreen] (dh2) at (8.0,2.95) {DH output};
+    \draw[arr] (rk0) -- (kr1); \draw[arr] (kr1) -- (rk1);
+    \draw[arr] (rk1) -- (kr2); \draw[arr] (kr2) -- (rk2);
+    \draw[arr] (dh1) -- (kr1); \draw[arr] (dh2) -- (kr2);
+    % row bands with their names
+    \begin{scope}[on background layer]
+      \fill[okgreen!7, rounded corners=3pt] (-1.3,1.4) rectangle (12.1,3.4);
+      \fill[softblue, rounded corners=3pt] (-1.3,-0.95) rectangle (12.1,1.15);
+    \end{scope}
+    \node[anchor=north west, font=\small\bfseries, text=okgreen!70!black] at (-1.2,3.3) {DH ratchet};
+    \node[anchor=south west, font=\small\bfseries, text=hustblue] at (-1.2,-0.85) {Symmetric ratchet};
+    % sending chain (symmetric ratchet)
+    \node[box] (a0) at (2.4,0.7) {CK};
+    \node[kdf] (ak1) at (4.1,0.7) {KDF\_CK};
+    \node[box] (a1) at (5.8,0.7) {CK};
+    \node[box=hustred] (am1) at (4.1,-0.5) {mk};
+    \draw[arr] (kr1) -- (a0); \draw[arr] (a0) -- (ak1); \draw[arr] (ak1) -- (a1);
+    \draw[arr] (ak1) -- (am1);
+    \node[font=\scriptsize\color{muted}, anchor=west] at (am1.east) {sending chain};
+    % receiving chain (symmetric ratchet)
+    \node[box] (b0) at (8.0,0.7) {CK};
+    \node[kdf] (bk1) at (9.7,0.7) {KDF\_CK};
+    \node[box] (b1) at (11.4,0.7) {CK};
+    \node[box=hustred] (bm1) at (9.7,-0.5) {mk};
+    \draw[arr] (kr2) -- (b0); \draw[arr] (b0) -- (bk1); \draw[arr] (bk1) -- (b1);
+    \draw[arr] (bk1) -- (bm1);
+    \node[font=\scriptsize\color{muted}, anchor=west] at (bm1.east) {receiving chain};
+  \end{tikzpicture}
+
+  \vspace{0.1cm}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l Y@{}}
+    {\color{okgreen!70!black}\bfseries DH ratchet} & new key pair per reply, new root key and chains \(\rightarrow\) \textbf{break-in recovery} \\
+    \lbl{Symmetric ratchet} & one step per message, old chain key overwritten \(\rightarrow\) \textbf{forward secrecy} \\
+  \end{tabularx}
+\end{frame}
+
+% 1.1g
+\begin{frame}{What our client must do}
+  \vspace{0.3cm}
+  \small
+  \renewcommand{\arraystretch}{1.7}
+  \begin{tabularx}{\linewidth}{@{}l Y@{}}
+    \toprule
+    \lbl{Goal} & every message secret and unchanged \textperiodcentered{} forward secrecy \textperiodcentered{} break-in recovery \\
+    \lbl{Twist} & the government must be able to read every message, without Alice's or Bob's private keys \\
+    \lbl{Hard part} & keys change with every message but are never sent: both phones must compute
+      the same key at the same step \\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+% 1.3
+\begin{frame}{What we had to decide before coding}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.45}
+  \begin{tabularx}{\linewidth}{@{}l Y@{}}
+    \toprule
+    \lbl{Question} & \lbl{Our answer} \\
+    \midrule
+    State per contact? & \code{DHs, DHr, RK, CKs, CKr} (the names in the Signal spec) \\
+    Session start? & \code{RK0 = DH(own certificate key, peer certificate key)}; the first sender makes a new key pair and does one root step \\
+    The two KDFs? & KDF\_RK \code{= hkdf(dh\_out, RK, "ratchet")}; KDF\_CK: \code{"1"} \(\rightarrow\) message key, \code{"2"} \(\rightarrow\) next chain key \\
+    When does the receiver ratchet? & when the key in the header differs from \code{DHr} \enspace{\color{badred}(wrong at first: see \code{receive\_message} in Part 2)} \\
+    Government copy? & a fresh pair \((r, g^r)\) per message; \code{mk} encrypted under DH(\(r\), government key) \\
+    \bottomrule
+  \end{tabularx}
+  \capt{Each answer is one line in our decision log, written before the code.}
+\end{frame}

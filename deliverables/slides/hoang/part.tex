@@ -1,0 +1,495 @@
+% Hoàng: Part 2 send_message, government copy, receive_message, recap (2.7-2.11), Part 3 (3.1, 3.2, 3.4, 3.5), closing slide.
+
+% =================================================================
+% PART 2: send_message (2.7a-f)
+% =================================================================
+\sectionslide{Part 2: The Journey}{send\_message function}{1}
+\setpart{Part 2: The Journey · send\_message}
+
+% 2.7a
+\begin{frame}{Plan first, then code}
+  \vspace{0.2cm}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \begin{enumerate}
+        \setlength{\itemsep}{0.45cm}
+        \item Read the Signal spec again
+        \item Asked the AI: what does a client do to \textbf{send}? To \textbf{receive}?
+        \item Wrote each step as a comment, then the code under it
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{s27a_send_comments.png}
+      \capt{Part of \code{send\_message} (final version): each step is a comment, with its code under it.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 2.7b
+\begin{frame}{AI failure: the test script crashed}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l Y@{}}
+    \lbl{Asked} & a test for \code{send\_message} alone \(\rightarrow\) 9 checks, too long \\
+    \lbl{Asked} & ``something truly short and simple'' \(\rightarrow\) it crashed when the AI ran it: \\
+  \end{tabularx}
+
+  \vspace{0.1cm}
+  \centering
+  \includegraphics[width=0.92\linewidth]{s27b_crash_rerun.png}
+  \capt{Re-run on 21/12 with the missing line removed again (the original crash was seen only in the AI's session).}
+
+  \vspace{0.15cm}
+  \raggedright
+  \begin{tabularx}{\linewidth}{@{}l Y@{}}
+    \lbl{Why} & no certificate for Alice \(\rightarrow\) \code{self.\_identity} is \code{None} \(\rightarrow\) no private key for the root key \\
+    \lbl{Fix} & one line: \colorbox{codebg}{\ttfamily alice.generate\_certificate("alice")} \\
+  \end{tabularx}
+\end{frame}
+
+% 2.7c
+\begin{frame}{Bug 1: KeyError}
+  \centering
+  \vspace{0.1cm}
+  \includegraphics[width=0.92\linewidth]{s27c_keyerror.png}
+  \capt{Our short send experiment, first run (20/12).}
+
+  \vspace{0.45cm}
+  \raggedright
+  \lbl{The faulty line}\quad\colorbox{softred}{\ttfamily\small if name in self.conns.keys():}\quad
+  \mut{\(\rightarrow\) create the session}
+
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item The session is created \textbf{only if it already exists}.
+    \item First message: no session \(\rightarrow\) \code{self.conns["bob"]} \(\rightarrow\) \code{KeyError}.
+  \end{itemize}
+\end{frame}
+
+% 2.7d
+\begin{frame}{Fix 1: the missing ``not''}
+  \vspace{0.3cm}
+  \before{if name in self.conns.keys():}\par\vspace{0.1cm}
+  \after{if name not in self.conns.keys():}
+
+  \vspace{0.6cm}
+  \centering
+  \includegraphics[width=0.62\linewidth]{s27d_fix1_not.png}
+  \capt{The fixed line in \code{send\_message} (final version).}
+
+  \vspace{0.5cm}
+  {\large No session yet \(\rightarrow\) create one. The \code{KeyError} is gone.}
+\end{frame}
+
+% 2.7e
+\begin{frame}{Bug 2: AttributeError}
+  \centering
+  \vspace{0.1cm}
+  \includegraphics[width=0.92\linewidth]{s27e_attrerror.png}
+  \capt{The same experiment after fix 1.}
+
+  \vspace{0.4cm}
+  \raggedright
+  \begin{itemize}
+    \setlength{\itemsep}{0.15cm}
+    \item Each contact's state is a \textbf{dictionary}: \code{\{"DHs": ..., "CKs": ..., ...\}}
+    \item We read it with a dot, \code{.CKs}, like an attribute of an object.
+  \end{itemize}
+\end{frame}
+
+% 2.7f
+\begin{frame}{Fix 2: square brackets}
+  \vspace{0.2cm}
+  \before{self.conns[name].CKs}\par\vspace{0.1cm}
+  \after{self.conns[name]["CKs"]}
+
+  \vspace{0.35cm}
+  \centering
+  \includegraphics[width=0.58\linewidth]{s27f_fix2_brackets.png}
+  \capt{The fixed lines in \code{send\_message} (final version).}
+
+  \vspace{0.3cm}
+  \includegraphics[width=0.6\linewidth]{s27d_header.png}
+  \capt{The same experiment after both fixes: the header has all five fields. Sending works.}
+\end{frame}
+
+% =================================================================
+% PART 2: government copy (2.8a-c)
+% =================================================================
+\sectionslide{Part 2: The Journey}{Government copy}{2}
+\setpart{Part 2: The Journey · Government copy}
+
+% 2.8a
+\begin{frame}{Bug: 64-byte key}
+  \vspace{0.3cm}
+  \centering
+  \includegraphics[width=0.96\linewidth]{s28a_64bytes.png}
+  \capt{Our government experiment: last lines of a 40-line traceback (20/12).}
+
+  \vspace{0.6cm}
+  {\large Key of \textbf{64 bytes}; AES takes at most \textbf{32}.}
+\end{frame}
+
+% 2.8b
+\begin{frame}{Debug: checking the AI's answer}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \lbl{AI said}\par\vspace{0.05cm}
+      \quotebox{``\code{.hex()} turns the 32-byte key into 64 hex characters: encrypt the raw key.''}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \lbl{We asked}\par\vspace{0.05cm}
+      \quotebox{``but the source code of \code{encrypt\_with\_gcm()} explicitly said that the plaintext is a str?''}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.3cm}
+  \centering
+  \includegraphics[width=0.8\linewidth]{s28b_lib.png}
+  \capt{The library function (\code{src/lib.py}, lines 81, 98--103): a \code{str} is encoded, \code{bytes} pass straight through.}
+\end{frame}
+
+% 2.8c
+\begin{frame}{Fix: encrypt the raw key}
+  \vspace{0.3cm}
+  \before{plaintext = message\_key.hex()}\par\vspace{0.1cm}
+  \after{plaintext = message\_key}
+
+  \vspace{0.6cm}
+  \centering
+  \includegraphics[width=0.62\linewidth]{s28c_hellobob.png}
+  \capt{Government experiment after the fix.}
+
+  \vspace{0.5cm}
+  {\large Tests: \textbf{12 of 18} pass (v2.2)}
+\end{frame}
+
+% =================================================================
+% PART 2: receive_message (2.9a-c)
+% =================================================================
+\sectionslide{Part 2: The Journey}{receive\_message function}{3}
+\setpart{Part 2: The Journey · receive\_message}
+
+% 2.9a
+\begin{frame}{Bug: MAC check failed}
+  \centering
+  \includegraphics[width=0.84\linewidth]{s29a_mac.png}
+  \capt{Conversation experiment on v2.2: Alice → Bob, Bob → Alice, then Bob's second message in a row.}
+
+  \vspace{0.3cm}
+  {\large Tests 4, 9, 10, 15 fail the same way.}
+\end{frame}
+
+% 2.9b
+\begin{frame}{Debug: we compared with our own key}
+  \small
+  \lbl{We asked}\quad ``why is experiment 5 failed?''
+
+  \vspace{0.15cm}
+  \lbl{AI answer}\par\vspace{0.05cm}
+  \quotebox{It compares the sender's key in the header with \textbf{your own} public key (\code{DHs}).
+    Those are two different people's keys, so they are \textbf{never} equal, and the receiver does a DH ratchet
+    on \textbf{every} message. It should compare with the last key received from that sender, \code{DHr}.}
+
+  \vspace{0.25cm}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{s29b_wrong_dhs.png}
+      \capt{The wrong line at \code{v2.2} (\code{receive\_message}, lines 194, 197--199).}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \begin{tikzpicture}
+        \node[draw=hustred, fill=softred, rounded corners=2pt, inner sep=6pt, text width=\linewidth-14pt, align=left]
+          {\textbf{This failure was ours.} The AI's receive plan already said \emph{compare with \code{DHr}};
+           we wrote \code{DHs}.};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 2.9c
+\begin{frame}{Fix: compare with the last key received}
+  \centering
+  \includegraphics[width=0.78\linewidth]{s29c_diff.png}
+  \capt{The fix commit, \code{receive\_message} part (diff lines 27--32, 39--43).}
+
+  \vspace{0.2cm}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
+      \raggedright\small
+      \lbl{Compare} with the last key received (\code{DHr})\par\vspace{0.15cm}
+      \lbl{Store} it after the ratchet\par\vspace{0.25cm}
+      {\large\textbf{18 of 18} tests pass}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{s29c_true.png}
+      \capt{Conversation experiment on v3.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =================================================================
+% PART 2: recap (2.10, 2.11)
+% =================================================================
+\sectionslide{Part 2: The Journey}{Recap}{4}
+\setpart{Part 2: The Journey · Recap}
+
+% 2.10
+\begin{frame}{Which version fixed what}
+  \centering\small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}l c c c c c c@{}}
+    \toprule
+    & \lbl{v0} & \lbl{v1} & \lbl{v2} & \lbl{v2.1} & \lbl{v2.2} & \lbl{v3} \\
+    \midrule
+    Tests 1, 6, 11 \mut{certificates}            & \no & \yes & \yes & \yes & \yes & \yes \\
+    Tests 2, 3, 7, 8, 12–14 \mut{one exchange}   & \no & \no & \no & \no & \yes & \yes \\
+    Tests 5, 16 \mut{government}                 & \no & \no & \no & \no & \yes & \yes \\
+    Tests 4, 9, 10, 15 \mut{several in a row}    & \no & \no & \no & \no & \no & \yes \\
+    Tests 17, 18 \mut{out of order*}             & \no & \no & \no & \no & \no & \yes \\
+    \midrule
+    \textbf{Tests passed}                         & 0 & 3 & 3 & 3 & 12 & \textbf{18} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.3cm}
+  \mut{* bonus not done: these two tests never deliver a message early (see Limits).}
+\end{frame}
+
+% 2.11
+\begin{frame}{How our prompts changed}
+  \vspace{0.2cm}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \lbl{Day 1: ``what do I do?''}\par\vspace{0.1cm}
+      \quotebox{``Explain the order of work I need to do.''}
+      \mut{translated from Vietnamese}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \lbl{Day 2: our own output}\par\vspace{0.1cm}
+      \quotebox{traceback of \code{KeyError: 'bob'} + ``why is my key exist check failed?''}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \lbl{Day 2: ``are you sure?''}\par\vspace{0.1cm}
+      \quotebox{``but the source code of \code{encrypt\_with\_gcm()} explicitly said that the plaintext is a str?''}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.6cm}
+  \centering
+  {\large From asking for a plan \(\rightarrow\) bringing evidence \(\rightarrow\) challenging the answer}
+\end{frame}
+
+% =================================================================
+% PART 3: final design (3.1, 3.2)
+% =================================================================
+\sectionslide{Part 3: The Final Solution}{Final design}{5}
+\setpart{Part 3: The Final Solution · Final design (v3)}
+
+% 3.1a
+\begin{frame}{Sending one message: steps}
+  \vspace{0.1cm}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{enumerate}
+        \setlength{\itemsep}{0.22cm}
+        \item No session yet? Start one from the certificates.
+        \item KDF\_CK(\code{CKs}) \(\rightarrow\) \code{mk}, next \code{CKs}
+        \item \textbf{Government copy}: lock \code{mk} for the government \(\rightarrow\) \code{c\_gov}
+        \item Build the header
+        \item AES-GCM encrypt with \code{mk}, AD = \code{str(header)}
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \small
+      \lbl{Header fields}\\[0.1cm]
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{@{}l l@{}}
+        \code{public\_key}  & my ratchet key (\code{DHs}) \\
+        \code{receiver\_iv} & IV for the message \\
+        \code{v\_gov}       & my one-time key $g^r$ \\
+        \code{c\_gov}       & \code{mk} for the government \\
+        \code{iv\_gov}      & IV for \code{c\_gov} \\
+      \end{tabular}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 3.1b
+\begin{frame}{Sending one message: data flow}
+  \centering
+  \begin{tikzpicture}[box/.append style={font=\small}, kdf/.append style={font=\small\bfseries}]
+    \node[box] (cks) at (0,0) {\code{CKs}};
+    \node[kdf] (kck) at (1.75,0) {KDF\_CK};
+    \node[box] (next) at (1.75,1.3) {next \code{CKs}};
+    \node[box=okgreen] (mk) at (3.7,0) {\code{mk}};
+    \node[box=hustred, text width=4.3cm] (gov) at (7.0,1.55)
+      {\textbf{gov\_wrap}: new pair $(r, g^r)$\\ $k$ = HMAC(DH($r$, gov key))\\ \code{c\_gov} = AES-GCM$_k$(\code{mk})};
+    \node[kdf, text width=4.3cm, align=center] (gcm) at (7.0,-1.55)
+      {AES-GCM\\ {\normalfont key \code{mk}, IV \code{receiver\_iv}}\\ {\normalfont AD = \code{str(header)}}};
+    \node[box=ink] (pt) at (7.0,-3.0) {plaintext};
+    \node[draw=hustblue, very thick, fill=softblue, rounded corners=2pt, text width=3.2cm,
+          align=left, font=\small, inner sep=4pt] (hdr) at (12.2,0.55)
+      {\textbf{header}\\ \code{public\_key} = \code{DHs}\\ \code{receiver\_iv}\\ \code{v\_gov} = $g^r$\\ \code{c\_gov}, \code{iv\_gov}};
+    \node[box=ink, text width=3.2cm] (out) at (12.2,-1.55) {send\\(header, ciphertext)};
+    \draw[arr] (cks) -- (kck); \draw[arr] (kck) -- (next); \draw[arr] (kck) -- (mk);
+    \draw[arr] (mk.north) |- (gov.west);
+    \draw[arr] (mk.south) |- (gcm.west);
+    \draw[arr] (pt) -- (gcm);
+    \draw[arr] (gov.east) -- ++(0.45,0) |- ([yshift=14pt]hdr.west);
+    \draw[arr, hustblue] ([yshift=-14pt]hdr.west) -| node[pos=0.25, above, font=\scriptsize\bfseries]{AD} ([xshift=1.5cm]gcm.north);
+    \draw[arr] (gcm) -- (out);
+  \end{tikzpicture}
+
+  \vspace{0.05cm}
+  \small The header is complete \emph{before} encryption, so every header field is authenticated.
+\end{frame}
+
+% 3.2a
+\begin{frame}{Receiving one message: steps}
+  \vspace{0.1cm}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{enumerate}
+        \setlength{\itemsep}{0.22cm}
+        \item No session yet? Start one from the certificates.
+        \item Key in the header \(\neq\) \code{DHr}? \textbf{DH ratchet} (next slide)
+        \item KDF\_CK(\code{CKr}) \(\rightarrow\) \code{mk}, next \code{CKr}
+        \item AES-GCM decrypt with \code{mk}, AD = \code{str(header)}
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \small
+      \lbl{State per contact}\\[0.1cm]
+      \renewcommand{\arraystretch}{1.3}
+      \begin{tabular}{@{}l l@{}}
+        \code{DHs} & my current key pair \\
+        \code{DHr} & their last public key \\
+        \code{RK}  & root key \\
+        \code{CKs} & sending chain key \\
+        \code{CKr} & receiving chain key \\
+      \end{tabular}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 3.2b
+\begin{frame}{Receiving one message: data flow}
+  \centering
+  \begin{tikzpicture}[box/.append style={font=\small}, kdf/.append style={font=\small\bfseries}]
+    \node[draw=hustblue, very thick, fill=softblue, rounded corners=2pt, align=left, font=\small, inner sep=4pt]
+      (hk) at (0,0) {\textbf{header}\\ \code{public\_key}};
+    \node[kdf] (cmp) at (2.3,0) {= \code{DHr}?};
+    \node[box=hustred, text width=7.9cm, align=left] (rat) at (6.7,2.15)
+      {\textbf{DH ratchet} (new key = Bob replied)\\
+       KDF\_RK(\code{RK}, DH(\code{DHs}, key)) \(\rightarrow\) \code{RK}, new \code{CKr}\\
+       new key pair \code{DHs}\\
+       KDF\_RK(\code{RK}, DH(\code{DHs}, key)) \(\rightarrow\) \code{RK}, new \code{CKs}\\
+       store \code{DHr} = key};
+    \node[box] (ckr) at (4.3,0) {\code{CKr}};
+    \node[kdf] (kck) at (5.8,0) {KDF\_CK};
+    \node[box] (next) at (5.8,-1.3) {next \code{CKr}};
+    \node[box=okgreen] (mk) at (7.25,0) {\code{mk}};
+    \node[kdf, text width=3.1cm, align=center] (gcm) at (9.45,0)
+      {AES-GCM decrypt\\ {\normalfont IV \code{receiver\_iv}}\\ {\normalfont AD = \code{str(header)}}};
+    \node[box=ink] (ct) at (9.45,-1.75) {ciphertext};
+    \node[box=ink] (pt) at (12.15,0) {plaintext};
+    \draw[arr] (hk) -- (cmp);
+    \draw[arr] (cmp) -- node[above, font=\scriptsize]{same} (ckr);
+    \draw[arr] (cmp.north) |- node[pos=0.25, left, font=\scriptsize]{new} (rat.west);
+    \draw[arr] (rat.south -| ckr) -- node[right, font=\scriptsize]{new \code{CKr}} (ckr.north);
+    \draw[arr] (ckr) -- (kck); \draw[arr] (kck) -- (next); \draw[arr] (kck) -- (mk);
+    \draw[arr] (mk) -- (gcm); \draw[arr] (ct) -- (gcm); \draw[arr] (gcm) -- (pt);
+  \end{tikzpicture}
+
+  \vspace{0.2cm}
+  \small A DH ratchet only when the key is new: one per reply, not one per message.
+\end{frame}
+
+% =================================================================
+% PART 3: limits (3.4)
+% =================================================================
+\sectionslide{Part 3: The Final Solution}{Limits}{6}
+\setpart{Part 3: The Final Solution · Limits}
+
+\begin{frame}{Limit: one forged message breaks the session}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{s34a_state_first.png}
+      \capt{\code{receive\_message} at \code{v3} (lines 197, 206--210, 213--214, 217).}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{s34_limits.png}
+      \capt{Our limits check, run on v3 (21/12).}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.3cm}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l Y@{}}
+    \lbl{Why} & \code{connection} is the stored state itself, not a copy: the keys change \emph{before} \code{decrypt\_with\_gcm} checks the MAC \\
+    \lbl{Result} & a fake ratchet key in the header is rejected, but the keys have already moved: every later message fails \\
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{Limit: no out-of-order delivery}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{s34b_test17.png}
+      \capt{Test 17 in \code{tests/test\_messenger.py} (lines 412, 416, 423--433).}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \raggedright\small
+      \lbl{Test 17} is called ``shuffled'', but Bob receives messages 1, 2, 3 \textbf{in order}.\par\vspace{0.15cm}
+      \lbl{Test 18} also never delivers a message early.\par\vspace{0.25cm}
+      \lbl{Send message 2 first:}\par\vspace{0.05cm}
+      \includegraphics[width=\linewidth]{s34b_x2_first.png}
+      \capt{Same limits check on v3.}
+      \vspace{0.1cm}
+      \mut{Tests 17, 18 pass only because nothing arrives early. Missing: keys for skipped messages (the bonus).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Limit: government access}
+  \small
+  \lbl{1. Bob never checks \code{c\_gov}.} A ``criminal'' Alice puts random bytes in \code{c\_gov}; nothing else changes.
+  \par\vspace{0.1cm}
+  \centering
+  \includegraphics[width=0.62\linewidth]{s34c_gov_check.png}
+  \capt{\code{gov\_check.py} on v3 (21/12): Bob reads the message, the government gets nothing.}
+
+  \vspace{0.25cm}
+  \raggedright
+  \lbl{2. One key opens everything.} \code{gov\_decrypt} needs only the government's secret key, for every message of every user.
+  \par\vspace{0.1cm}
+  \centering
+  \includegraphics[width=0.5\linewidth]{s34c_gov_decrypt.png}
+  \capt{\code{gov\_decrypt} in \code{tests/test\_messenger.py} (lines 29, 34).}
+\end{frame}
+
+\begin{frame}[c]{Open question: undo after a failed check?}
+  \begin{tabularx}{\linewidth}{@{}l Y@{}}
+    \lbl{Now} & Bob saves the new keys before the MAC check, so one forged message breaks the session. \\
+  \end{tabularx}
+
+  \vspace{0.6cm}
+  \begin{tikzpicture}
+    \node[draw=hustblue, fill=softblue, rounded corners=2pt, inner sep=8pt, text width=\linewidth-18pt, align=left]
+      {\textbf{Our open question.} Should Bob undo the key changes when a message fails the check?
+       And if he does, can an attacker then send forged messages for free, as often as they like?
+       \par\vspace{0.15cm}\mut{We have not tested it.}};
+  \end{tikzpicture}
+\end{frame}
+
+% =================================================================
+% CLOSING (3.5)
+% =================================================================
+{\setbeamertemplate{background}{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{soict-end.jpg}}
+ \begin{frame}[plain]\end{frame}}

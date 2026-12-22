@@ -80,6 +80,20 @@ Quyết định cũ không sửa hay xoá; quyết định mới thay thế thì
 
 2026-12-20 | Hoàng | Hoàng nói từ slide 2.9 (When the AI was wrong) trở đi: 2.9, 2.10 Experiments, 2.11 và Part 3 (5:55); Uy nói 2.3–2.8 (first version và step 1–5, 3:50). Vẫn đổi người 3 lần; tổng 13:50. Thay phần chia của Uy và Hoàng trong dòng chia người nói ngay trên | Giảm thêm phần của Uy; các dòng trong slide AI sai là prompt của Hoàng (H20, H21, P13) và bảng experiment dẫn sang phần limits mà Hoàng nói. Nguồn: H35
 
+2026-12-21 | Hoàng | Bỏ slide riêng "When the AI was wrong" (2.9): mỗi lỗi của AI (và của nhóm) được kể ngay trong bước của hành trình nơi nó xảy ra, kèm cách vượt qua và hai ảnh thật cạnh nhau, lỗi (trái) và kết quả (phải), từ `experiments/E0x_*/test*_res.png` hoặc `E01_tests_*.txt`. Step 4 tách thành 4a (E02, H20–H22) và 4b (E04, H23–H24). Hoàng nói step 4a, 4b, 5 (code của Hoàng), 2.10 rút gọn thành recap 0:25, 2.11 và Part 3 (7:15); Uy nói 2.3–2.6 (2:40); vẫn 3 lần đổi người, tổng 14:20. Lỗi thứ tự bước copy state trong kế hoạch của AI (H18) chuyển vào slide 3.4 Limits. Thay dòng 2026-12-20 "Hoàng nói từ slide 2.9" | Hoàng muốn lỗi khi code thay vì lỗi tổ chức, và lỗi gắn với hành trình có ảnh thay vì một bảng riêng (H38, H39)
+
+2026-12-21 | Hoàng | Bỏ slide 3.3 "Why each part is there: remove it, and what breaks?" (0:55). Part 3 còn 3.1, 3.2, 3.4, 3.5 (3:05); Hoàng 7:40, tổng 14:00. Không thay dòng nào ở trên | Hoàng quyết định bỏ, để thời gian còn lại cho phần mở đầu và hành trình (H46)
+
+2026-12-21 | Hoàng | Part 1: slide 1.1 (bảng bài toán) và 1.2 (sơ đồ) thay bằng 7 slide dẫn dắt 1.1a–1.1g (server không tin được → một key cho mọi message → ratchet là gì → symmetric ratchet → DH ratchet → Double Ratchet → yêu cầu); Part 1 tăng 50 giây, tổng 14:50 | Nhiều bạn trong lớp chưa biết "ratchet" là gì, Part 1 cũ vào thẳng Double Ratchet quá đột ngột. Nguồn: H73
+
+2026-12-21 | Hoàng | Uy nói từ đầu Part 2 (2.1 How we worked, 2.2 Version map) đến hết 2.6; Hoài Anh chỉ nói Part 1 (1.1a–1.1g, 1.3), câu cuối "Uy will now walk through our journey to the solution."; Hoài Anh 3:20, Uy 3:50, tổng vẫn 14:50, vẫn 3 lần đổi người. Thay dòng 2026-12-20 về chia phần thuyết trình (Hoài Anh Part 1 + đầu Part 2) | Phần của Hoài Anh nặng (8 slide Part 1 sau H73) trong khi phần của Uy ngắn. Nguồn: H76
+
+2026-12-21 | Hoàng | Bỏ hẳn đánh số "Step 1–5" (và 4a/4b) khỏi slide và script: divider, tiêu đề, nhãn góc, mũi tên trên version map; section gọi theo nội dung (Certificates, KDF chains, A dead end, send_message function, Government copy, receive_message function); câu chuyển của Uy thành "Hoàng will now take over with sending and receiving, where his code comes in." | Số step là nhãn khán giả không cần nhớ, chỉ làm rối. Nguồn: H78
+
+2026-12-21 | Hoàng | Slide Limits tách thành 4 slide (forged message, out-of-order, government, open question), mỗi slide có screenshot thật của dòng code gây ra vấn đề; slide câu hỏi mở chỉ nêu câu hỏi, không nêu cách sửa, nên lỗi thứ tự bước copy state của AI (H18) không còn trong bài nói (thay phần cuối dòng 2026-12-21 "Bỏ slide riêng When the AI was wrong") | Câu hỏi mở thì không nên lộ đáp án. Nguồn: H84, H86
+
+2026-12-22 | Hoàng | Script đầy đủ (`deliverables/Script.pdf`, `script/full_script.md`) được sinh tự động từ 3 file part bằng `script/build_full_script.py`, không sửa tay; bỏ `script/script.md` (script cũ trước H31), `script/part3_hoang.pdf` và `slides/old-draft/`; bản tải về của Uy và Hoài Anh bỏ sau khi chép vào file part, `script/new/` đổi thành `script/notes/` | Một nguồn duy nhất cho mỗi câu nói, chạy lại khi ai đó sửa phần mình; dọn file cũ trùng lặp. Nguồn: H89
+
 ## Chênh lệch giữa kế hoạch và repo
 
 Đối chiếu roadmap, `WORKFLOW.md` và repo thật, cập nhật ngày 2026-12-20. Tag đã push không sửa lại; chênh lệch được ghi ở đây và giải thích trong slide journey.
@@ -95,7 +109,7 @@ Quyết định cũ không sửa hay xoá; quyết định mới thay thế thì
 | 7 | `kdf_ck`, `kdf_rk` | Một bản mỗi hàm | `messenger.py` có hai bản: bản của PR #4 ở đầu class (thiếu `self`) và bản có `self` ở cuối class; Python dùng bản ở cuối | Dọn ở `v4`: giữ một bản, có `self` (cần Hoài Anh đồng ý) |
 | 8 | Chỗ đặt file prompt | `prompts/U01.md`, `A01.md`, `H01.md` (phẳng) | Mỗi người một folder (`prompts/Uy/`, `prompts/Hoai Anh/`, `prompts/Hoang/`), prompt chung ở `prompts/Planning Prompts/` | `WORKFLOW.md` đã cập nhật theo thực tế |
 | 9 | Experiments | File phẳng `E<NN>_name.py` + `E<NN>_output.txt`; E02–E10 là experiment bảo mật | Folder theo experiment kèm ảnh chụp; E02–E05 là test phát triển (send, receive, gov wrap, conversation); comment đầu file E03 ghi nhầm "E02" | Đã ghi quyết định ngày 2026-12-20; `experiments/README.md` cần cập nhật theo cấu trúc folder |
-| 10 | Người thuyết trình | Bảng chia vai trong roadmap: Uy Part 1, Hoài Anh Part 2 | Quyết định ngày 2026-12-19 và bảng slides trong roadmap: Hoài Anh Part 1, Uy Part 2; từ 2026-12-20: Hoàng mở đầu, Hoài Anh Part 1 + đầu Part 2, Uy phần chính Part 2, Hoàng cuối Part 2 + Part 3 (3 lần đổi người) | Theo quyết định ngày 2026-12-19 và 2026-12-20 |
+| 10 | Người thuyết trình | Bảng chia vai trong roadmap: Uy Part 1, Hoài Anh Part 2 | Quyết định ngày 2026-12-19 và bảng slides trong roadmap: Hoài Anh Part 1, Uy Part 2; từ 2026-12-20: Hoàng mở đầu, Hoài Anh Part 1 + đầu Part 2, Uy 2.3–2.6; từ 2026-12-21: Hoàng step 4–5, recap, 2.11 + Part 3 (3 lần đổi người) | Theo quyết định ngày 2026-12-19, 2026-12-20 và 2026-12-21 |
 | 11 | Test 17, 18 (bonus) | Có thể pass mà không cần bonus vì message vẫn đến đúng thứ tự | Pass ở `v3` mà chưa làm skipped message keys | Đúng như roadmap dự đoán; bonus cần out-of-order test tự viết |
 
 ## Chưa chốt

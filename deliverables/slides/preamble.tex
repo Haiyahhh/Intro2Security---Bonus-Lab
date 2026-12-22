@@ -1,0 +1,113 @@
+% Shared preamble for every deck (hoang/, hoai-anh/, uy/ and the merged slides.tex).
+% Each deck sets \graphicspath itself after \input{preamble}.
+\documentclass[t, aspectratio=169, 11pt]{beamer}
+
+\usepackage[T1,T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgheros}
+\renewcommand{\ttdefault}{lmtt}
+\renewcommand{\familydefault}{\sfdefault}
+\usefonttheme{professionalfonts}
+\usepackage{pifont}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,backgrounds}
+
+\setbeamersize{text margin left=0.8cm, text margin right=0.8cm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{\vspace*{0.55cm}}
+
+% --- palette ------------------------------------------------------------------
+\definecolor{hustred}{HTML}{C0213A}
+\definecolor{hustblue}{HTML}{005A8C}
+\definecolor{ink}{HTML}{1F1F1F}
+\definecolor{muted}{HTML}{595959}
+\definecolor{okgreen}{HTML}{1B7A33}
+\definecolor{badred}{HTML}{B3261E}
+\definecolor{codebg}{HTML}{F2F3F5}
+\definecolor{softred}{HTML}{FBEAEC}
+\definecolor{softblue}{HTML}{E6F0F6}
+
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=hustred}
+\setbeamercolor{itemize item}{fg=hustred}
+\setbeamercolor{enumerate item}{fg=hustred}
+\setbeamertemplate{itemize item}{\small\raisebox{0.1ex}{$\blacktriangleright$}}
+\setlength{\leftmargini}{1.1em}
+
+\setbeamerfont{frametitle}{size=\LARGE,series=\mdseries}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamertemplate{frametitle}{%
+  \centering\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par
+  \vspace*{0.2cm}}
+
+% --- corner part label (top left) and page number (bottom right) ----------------
+\gdef\partlbl{}
+\newcommand{\setpart}[1]{\gdef\partlbl{#1}}
+\setbeamertemplate{footline}{}
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north west, text=muted, font=\scriptsize, inner sep=0pt]
+      at ([xshift=0.45cm, yshift=-0.3cm]current page.north west) {\partlbl};
+    \node[anchor=south east, text=muted, font=\scriptsize, inner sep=0pt]
+      at ([xshift=-0.45cm, yshift=0.3cm]current page.south east)
+      {\insertframenumber\,/\,\inserttotalframenumber};
+  \end{tikzpicture}}
+
+% --- section divider: part label and title -------------------------------------
+% #1 = part ("Part 2"), #2 = title, #3 = unused (kept so the calls stay the same)
+\newcommand{\sectionslide}[3]{{%
+  \setpart{#1}
+  \begin{frame}[plain, c]
+    \centering
+    {\large\color{hustred}#1\par}
+    \vspace{0.15cm}
+    {\fontsize{28}{32}\selectfont\color{black}#2\par}
+  \end{frame}}}
+
+% --- helpers --------------------------------------------------------------------
+\newcommand{\yes}{{\color{okgreen}\ding{51}}}
+\newcommand{\no}{{\color{badred}\ding{55}}}
+\newcommand{\na}{{\color{muted}–}}
+\newcommand{\lbl}[1]{\leavevmode{\color{hustblue}\bfseries #1}}
+\newcommand{\mut}[1]{\leavevmode{\color{muted}\small #1}}
+\newcommand{\code}[1]{{\ttfamily #1}}
+\newcommand{\capt}[1]{\par\vspace{2pt}{\color{muted}\scriptsize #1\par}}
+% Before / After code lines (typeset text, quoted from the prompt logs or the git diff)
+\newcommand{\before}[1]{\leavevmode{\color{badred}\bfseries Before}\quad\colorbox{softred}{\ttfamily\small #1}}
+\newcommand{\after}[1]{\leavevmode{\color{okgreen}\bfseries After}\quad\ \ \colorbox{codebg}{\ttfamily\small #1}}
+\newcommand{\quotebox}[2][\linewidth]{%
+  \begin{tikzpicture}
+    \node[fill=codebg, draw=black!12, rounded corners=2pt, inner sep=5pt,
+          text width=#1-10pt, align=left, font=\small] {#2};
+  \end{tikzpicture}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\lstdefinestyle{py}{
+  language=Python, basicstyle=\ttfamily\scriptsize, columns=fullflexible,
+  keepspaces=true, keywordstyle=\color{hustblue}\bfseries,
+  stringstyle=\color{okgreen!80!black}, commentstyle=\color{muted}\itshape,
+  backgroundcolor=\color{codebg}, frame=single, rulecolor=\color{black!12},
+  framesep=3pt, xleftmargin=3pt, xrightmargin=3pt, aboveskip=3pt, belowskip=3pt,
+  showstringspaces=false, upquote=true, breaklines=true}
+\lstdefinestyle{out}{
+  basicstyle=\ttfamily\scriptsize, columns=fullflexible, keepspaces=true,
+  backgroundcolor=\color{codebg}, frame=single, rulecolor=\color{black!12},
+  framesep=3pt, xleftmargin=3pt, xrightmargin=3pt, aboveskip=3pt, belowskip=3pt,
+  showstringspaces=false, upquote=true, breaklines=true, breakindent=1.5em,
+  literate={…}{{\ldots}}1}
+\lstset{style=py}
+\newcommand{\tagv}[1]{\leavevmode{\color{hustred}\bfseries[#1]}}
+
+\tikzset{
+  box/.style={draw=#1, fill=#1!8, rounded corners=2pt, inner sep=3pt, font=\small, align=center},
+  box/.default=hustblue,
+  kdf/.style={draw=hustred, fill=softred, rounded corners=2pt, inner sep=3pt,
+              font=\small\bfseries, text=hustred},
+  arr/.style={-{Stealth[length=2mm]}, thick, color=ink!70},
+}

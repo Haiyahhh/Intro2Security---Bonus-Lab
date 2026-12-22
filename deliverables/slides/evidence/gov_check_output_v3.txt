@@ -1,0 +1,4 @@
+# python3 deliverables/slides/evidence/gov_check.py ~/Documents/ratchet-v3
+# ref: v3 (1a8c97f)
+Bob reads: meet at the docks
+Government fails: ValueError MAC check failed

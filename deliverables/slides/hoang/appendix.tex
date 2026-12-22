@@ -1,0 +1,516 @@
+% Appendix (A1 prompts, A2 experiment outputs, A3 git log), for the teacher; not presented.
+% \input from slides.tex after the closing slide.
+% A1: one slide per prompt cited on the slides (all three parts), in time order. Prompts word for word;
+%     answers are word-for-word excerpts ([…] marks a cut); the full text is in the named file.
+% A2: real commands and outputs as text (deliverables/slides/evidence/, and runs on 21/12).
+% A3: git log of main, 2026, GMT+7. Regenerate before the final merge.
+
+\sectionslide{Appendix}{Evidence}{0}
+\setpart{Appendix · A1 Prompts}
+
+% ---------------------------------------------------------------
+\begin{frame}{A1: prompts in this appendix}
+  \scriptsize
+  \renewcommand{\arraystretch}{0.93}
+  \begin{tabularx}{\linewidth}{@{}l l l l Y@{}}
+    \toprule
+    \lbl{ID} & \lbl{Who} & \lbl{Model} & \lbl{Date (GMT+7)} & \lbl{Cited on slide} \\
+    \midrule
+    P08 & Hoàng & Claude Opus 5.5 & 19/12 06:45 & Dead end: a \code{gov\_wrap} we did not use \\
+    U01 & Uy    & Gemini Helium   & 19/12 11:01 & How our prompts changed \\
+    U07 & Uy    & Gemini Helium   & 19/12 14:39 & Three bugs, found by review \\
+    U16 & Uy    & Gemini Helium   & 19/12 15:30 & Three bugs, found by review \\
+    H12 & Hoàng & Claude Opus 5.5 & 20/12 02:40 & Sending one message \\
+    H17 & Hoàng & Claude Opus 5.5 & 20/12 16:15 & Plan first, then code \\
+    H18 & Hoàng & Claude Opus 5.5 & 20/12 17:09 & Plan first, then code · Debug (receive) · Limits \\
+    H20 & Hoàng & Claude Opus 5.5 & 20/12 18:11 & AI failure: the test script crashed \\
+    A05 & Hoài Anh & ChatGPT     & 20/12 18:15 & The two KDF chains \\
+    H21 & Hoàng & Claude Opus 5.5 & 20/12 18:24 & AI failure: the test script crashed \\
+    H22 & Hoàng & Claude Opus 5.5 & 20/12 18:40 & Bug 1 · Fix 1 · Bug 2 · Fix 2 · How our prompts changed \\
+    H23 & Hoàng & Claude Opus 5.5 & 20/12 19:19 & Bug: 64-byte key · Debug · Fix \\
+    H24 & Hoàng & Claude Opus 5.5 & 20/12 19:23 & Debug: checking the AI's answer · How our prompts changed \\
+    H25 & Hoàng & Claude Opus 5.5 & 20/12 20:33 & Debug: we compared with our own key \\
+    H28 & Hoàng & Claude Opus 5.5 & 20/12 21:39 & Limits \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{0.05cm}
+  {\color{muted}\scriptsize Tools: Claude Opus 5.5 in Claude Code (CLI) and on claude.ai (P08); Gemini Helium in Antigravity; ChatGPT (model not logged).
+  All 128 prompt files are in \code{prompts/}: \href{https://github.com/Haiyahhh/Intro2Security---Bonus-Lab/tree/main/prompts}{\color{hustblue}\ttfamily\underline{github.com/Haiyahhh/Intro2Security-{}-{}-Bonus-Lab}}.\par}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{A1: prompts (P08)}
+  \small
+  \lbl{Hoàng \textperiodcentered{} claude.ai, Claude Opus 5.5 \textperiodcentered{} 19/12 06:45 \textperiodcentered{} planning, before \code{v0}'s code}\\
+  \mut{\code{prompts/Planning Prompts/P08.md}}
+
+  \vspace{0.25cm}
+  \lbl{Prompt:} ``nah, now I think I'll do the gov wrap all over again, change the workflow and roadmap accordingly, as if there is no gov\_wrap from the beginning''
+
+  \vspace{0.25cm}
+  \lbl{Answer (summary in the log; the full chat is behind the share link):}\\
+  \code{v0} thành starter code gốc; Hoàng viết \code{gov\_wrap} vào thứ Bảy trên branch \code{hoang/gov} (không phụ thuộc ratchet), nối vào \code{send\_message} vào Chủ nhật.\\
+  \mut{(\code{v0} becomes the original starter code; Hoàng writes \code{gov\_wrap} on Saturday on its own branch, then connects it to \code{send\_message} on Sunday.)}
+
+  \vspace{0.25cm}
+  \lbl{What we did:} used it as is. The short \code{gov\_wrap} the AI had written before the repo existed was not used; we wrote it again from scratch (journey \(>\) result).
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{A1: prompts (U01)}
+  \small
+  \lbl{Uy \textperiodcentered{} Antigravity, Gemini Helium \textperiodcentered{} 19/12 11:01 \textperiodcentered{} v1, certificates}\\
+  \mut{\code{prompts/Uy/U01.md}}
+
+  \vspace{0.25cm}
+  \lbl{Prompt:} ``nhiệm vụ của tôi là task A trong project này. Hãy giải thích giúp tôi xem trình tự công việc tôi cần làm là gì?''\\
+  \mut{(``My task is task A in this project. Please explain the order of work I need to do.'')}
+
+  \vspace{0.25cm}
+  \lbl{Answer (summary in the log; the tool's full chat is behind the share link):}
+  \begin{itemize}
+    \item Đọc \code{WORKFLOW.md} và \code{docs/Lab-Double-Ratchet-Chat.md}, tổng hợp 5 bước của Task A (Uy):
+      kiểm tra \code{git config}, \code{.venv}, chốt cấu trúc \code{self.conns} \ldots{};
+      branch \code{uy/certificates}: cài \code{generate\_certificate} và \code{receive\_certificate} (pass tests 1, 6, 11) \ldots{};
+      branch \code{uy/session}: cài khởi tạo session \ldots{}
+    \item Nhắc 3 quy tắc bắt buộc: không commit thẳng vào \code{main}, không sửa lịch sử Git, prompt đi cùng commit với code.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{A1: prompts (U07)}
+  \small
+  \lbl{Uy \textperiodcentered{} Antigravity, Gemini Helium \textperiodcentered{} 19/12 14:39 \textperiodcentered{} v1, certificates}\\
+  \mut{\code{prompts/Uy/U07.md}}
+
+  \vspace{0.25cm}
+  \lbl{Prompt:} ``Kiểm tra xem hàm receive của tôi đã chính xác hay chưa?''\\
+  \mut{(``Check whether my receive function is correct.'')}
+
+  \vspace{0.25cm}
+  \lbl{Answer (summary in the log; the tool's full chat is behind the share link):}
+  \begin{itemize}
+    \item Phát hiện 2 lỗi trong \code{receive\_certificate}: lỗi chính tả \code{isistance(certificate, dict)} \(\rightarrow\) phải là \code{isinstance(certificate, dict)} (gây \code{NameError}); thiếu dấu \code{!} trong \code{raise ValueError("Tampering detected")} \(\rightarrow\) phải là \code{raise ValueError("Tampering detected!")} để khớp \code{test\_06}.
+  \end{itemize}
+
+  \lbl{What we did:} fixed \code{isistance} first; after running the tests (1 and 11 passed, test 6 checks the text with ``!''), fixed the ``!'' too.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{A1: prompts (U16)}
+  \small
+  \lbl{Uy \textperiodcentered{} Antigravity, Gemini Helium \textperiodcentered{} 19/12 15:30 \textperiodcentered{} v1, session setup}\\
+  \mut{\code{prompts/Uy/U16.md}}
+
+  \vspace{0.25cm}
+  \lbl{Prompt:} ``Kiểm tra xem phần implement của tôi đã đúng hay chưa?''\\
+  \mut{(``Check whether my implementation is correct.'')}
+
+  \vspace{0.25cm}
+  \lbl{Answer (summary in the log; the tool's full chat is behind the share link):}
+  \begin{itemize}
+    \item Review phát hiện lệch tên biến so với branch \code{uy/certificates}: \code{self.eg\_key\_pair} \(\rightarrow\) \code{self.\_identity}; \code{["public"]} \(\rightarrow\) \code{["public\_key"]}
+  \end{itemize}
+
+  \lbl{What we did:} renamed both in \code{\_init\_sender\_session} and \code{\_init\_receiver\_session}.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{A1: prompts (H12)}
+  \footnotesize
+  \lbl{Hoàng \textperiodcentered{} Claude Code, Claude Opus 5.5 \textperiodcentered{} 20/12 02:40 \textperiodcentered{} before \code{gov\_wrap}}\\
+  \mut{\code{prompts/Hoang/H12.md}}
+
+  \vspace{0.2cm}
+  \lbl{Prompt:} ``explain the goverment access in the documentation of the lab? I don't see it mentioned in section 1-3 in the signal page''
+
+  \vspace{0.2cm}
+  \lbl{Answer (excerpt):} ``You won't find it in the Signal spec, because \textbf{it isn't part of Signal}. \ldots{}
+  The idea is \textbf{key escrow}: every message carries a copy of its message key, locked so that only the government can open it.
+  \ldots{} For \textbf{each message}, the sender:
+  \begin{enumerate}\setlength{\itemsep}{0pt}
+    \item Makes a new, one-time key pair $(r, g^r)$.
+    \item Computes a shared secret with the government: $g^{r\cdot d_G}$ \ldots{}
+    \item Turns it into an AES key: \code{k = hmac\_to\_aes\_key(g\^{}\{r·d\_G\}, gov\_encryption\_data\_str)}.
+    \item Encrypts the \textbf{message key} \code{mk} (not the message) with AES-GCM under \code{k} \ldots{}
+    \item Puts three fields in the header: \code{v\_gov = g\^{}r}, \code{c\_gov}, \code{iv\_gov}.
+  \end{enumerate}
+  \ldots{} the gov fields must be inside the header \textbf{before} the message is encrypted \ldots{}''
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{A1: prompts (H17)}
+  \footnotesize
+  \lbl{Hoàng \textperiodcentered{} Claude Code, Claude Opus 5.5 \textperiodcentered{} 20/12 16:15 \textperiodcentered{} planning \code{send\_message}}\\
+  \mut{\code{prompts/Hoang/H17.md}}
+
+  \vspace{0.2cm}
+  \lbl{Prompt:} ``what do the sender do when they send message?''
+
+  \vspace{0.2cm}
+  \lbl{Answer (excerpt):} ``\code{send\_message(name, plaintext)} does these steps. It never does a DH ratchet (H06).
+  \begin{enumerate}\setlength{\itemsep}{0pt}
+    \item \textbf{Start a session if there is none.} \ldots{}
+    \item \textbf{Symmetric ratchet step:} \code{mk = HMAC(CKs, c1)} with \code{hmac\_to\_aes\_key} \ldots{}, and \code{CKs = HMAC(CKs, c2)} \ldots{} The old \code{CKs} is overwritten.
+    \item \textbf{Government copy:} \code{gov\_wrap(mk)} gives \code{v\_gov}, \code{c\_gov}, \code{iv\_gov} (H12).
+    \item \textbf{New IV for the message:} \code{receiver\_iv = gen\_random\_salt()}.
+    \item \textbf{Build the full header:} \ldots{}
+    \item \textbf{Encrypt:} \code{ciphertext = encrypt\_with\_gcm(mk, plaintext, receiver\_iv, str(header))}. The header is the authenticated data, so it must not change after this.
+    \item \textbf{Return} \code{(header, ciphertext)}. \ldots{}''
+  \end{enumerate}
+  \lbl{What we did:} each step became a comment in \code{send\_message}, with the code under it.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{A1: prompts (H18)}
+  \scriptsize
+  \lbl{Hoàng \textperiodcentered{} Claude Code, Claude Opus 5.5 \textperiodcentered{} 20/12 17:09 \textperiodcentered{} planning \code{receive\_message}}\\
+  \mut{\code{prompts/Hoang/H18.md}}
+
+  \vspace{0.15cm}
+  \lbl{Prompt:} ``what does the receiver do when they receive message?''
+
+  \vspace{0.15cm}
+  \lbl{Answer (excerpt):}
+  ``0. \textbf{Work on a copy of the state.} \code{state = copy.deepcopy(self.conns[name])}. \ldots{} it's saved only if decryption succeeds (H10).\\
+  1. \textbf{Start a session if there is none.} \ldots{}\\
+  2. \textbf{Read the sender's ratchet public key} from the header \ldots{}\\
+  3. \textbf{If that key is new (\code{!= DHr}), do a DH ratchet step:} \code{DHr = header key}; \code{RK, CKr = kdf\_rk(RK, DH(DHs.private, DHr))}; \code{DHs = generate\_eg()}; \code{RK, CKs = kdf\_rk(RK, DH(DHs.private, DHr))}\\
+  4. \textbf{Symmetric ratchet step:} \code{CKr, mk = kdf\_ck(CKr)} \ldots{}\\
+  5. \textbf{Decrypt:} \ldots{}\quad
+  6. \textbf{Save and return.} \ldots{}
+
+  \textbf{Bugs in your uncommitted \code{send\_message} draft} \ldots{}
+  \begin{itemize}\setlength{\itemsep}{0pt}
+    \item \code{if name in self.conns:} should be \code{if name not in self.conns:}. As written, the first send crashes with \code{KeyError} \ldots{}
+    \item \code{self.conns[name]} is a dict, so use \code{self.conns[name]["CKs"]} \ldots{} not \code{.CKs} / \code{.DHs} (attribute access raises \code{AttributeError}).''
+  \end{itemize}
+  \lbl{What we did:} steps 1--6 became comments in \code{receive\_message}. Step 0 was left out (see Limits). The two \code{send\_message} bugs were fixed only after the experiment showed them (H22).
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{A1: prompts (H20)}
+  \footnotesize
+  \lbl{Hoàng \textperiodcentered{} Claude Code, Claude Opus 5.5 \textperiodcentered{} 20/12 18:11 \textperiodcentered{} experiments}\\
+  \mut{\code{prompts/Hoang/H20.md}}
+
+  \vspace{0.15cm}
+  \lbl{Prompt:} ``as for the experiment file, teacher requires us to provides code/command for development testing other than the given tests as well as the result images/screenshots, which should only small test to test part of the a function? for example, I've just finished the sending\_message() function but I need to test only it without rely on the test\_messenger.py file, what should the experiment folder looks like, t''
+
+  \vspace{0.15cm}
+  \lbl{Answer (excerpt):} ``\ldots{} \code{experiments/E02\_send\_message.py}: tests \code{send\_message} alone \ldots{}
+  The script makes Alice and Bob and runs 9 checks, each printing \code{[PASS]} or \code{[FAIL]} with a reason \ldots{}
+
+  \textbf{What it found in your current draft:} on \code{src/} as it is now, only 1/9 checks pass (\code{KeyError: 'bob'}). \ldots{}
+  With the three bugs from H18 fixed \ldots{}: 7/9. Check 3 fails with \code{Incorrect AES key length (64 bytes)}.
+  That's a bug in \code{gov\_wrap}: \code{plaintext = message\_key.hex()} encrypts the 64-character hex string instead of the 32-byte key \ldots{}''
+
+  \vspace{0.15cm}
+  \lbl{What we did:} the 9 checks were too long to follow \(\rightarrow\) H21.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{A1: prompts (A05)}
+  \small
+  \lbl{Hoài Anh \textperiodcentered{} ChatGPT \textperiodcentered{} 20/12 18:15 \textperiodcentered{} v2, key chains}\\
+  \mut{\code{prompts/Hoai Anh/A05.md}}
+
+  \vspace{0.25cm}
+  \lbl{Prompt:} ``Hàm \code{DH(dh\_pair, dh\_pub)}, \code{KDF\_RK(rk, dh\_out)}, \code{KDF\_CK(ck)} được tính như thế nào?''\\
+  \mut{(``How are DH, KDF\_RK and KDF\_CK computed?'')}
+
+  \vspace{0.25cm}
+  \lbl{Answer (summary in the log; the full chat is behind the share link):}\\
+  AI giải thích lần lượt 3 hàm trên, mỗi hàm có ví dụ code Python tương ứng.\\
+  \mut{(The AI explained the three functions one by one, each with a Python example.)}
+
+  \vspace{0.25cm}
+  \lbl{What we did:} used it to write \code{kdf\_ck()} and \code{kdf\_rk()}.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}{A1: prompts (H21)}
+  \small
+  \lbl{Hoàng \textperiodcentered{} Claude Code, Claude Opus 5.5 \textperiodcentered{} 20/12 18:24 \textperiodcentered{} experiments}\\
+  \mut{\code{prompts/Hoang/H21.md}}
+
+  \vspace{0.2cm}
+  \lbl{Prompt:} ``those test you give is still too complicated, is there a way to make it truly short and simple?''
+
+  \vspace{0.2cm}
+  \lbl{Answer (excerpt):} ``Yes. I replaced \code{experiments/E02\_send\_message.py} with a 23-line version that does one thing:
+  Alice sends "hello bob", and the script decrypts it the way the government does. \ldots{}
+
+  The first short version I wrote forgot \code{alice.generate\_certificate("alice")}, so Alice had no identity key
+  and session setup crashed. I added that line; it's a reminder that a client needs its own certificate before it can send.''
+
+  \vspace{0.2cm}
+  \lbl{What we did:} kept the short script (\code{experiments/E02\_send\_message/E02\_send\_message.py}, line 17 is the added line)
+  and ran it on our own code \(\rightarrow\) H22.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}[fragile]{A1: prompts (H22)}
+  \scriptsize
+  \lbl{Hoàng \textperiodcentered{} Claude Code, Claude Opus 5.5 \textperiodcentered{} 20/12 18:40 \textperiodcentered{} debugging \code{send\_message}}\\
+  \mut{\code{prompts/Hoang/H22.md}}
+
+  \lbl{Prompt:}
+\begin{lstlisting}[style=out]
+Traceback (most recent call last):
+  File ".../experiments/E02_send_message/E02_send_message.py", line 24, in <module>
+    header, ciphertext = alice.send_message("bob", "hello bob")
+  File ".../src/messenger.py", line 136, in send_message
+    next_ck, mk = self.kdf_ck(self.conns[name].CKs)
+KeyError: 'bob'
+why is my key exist check failed?
+\end{lstlisting}
+  \lbl{Answer (excerpt):} ``The condition is the wrong way round. \ldots{} \code{name in self.conns} is \code{True} when the key \textbf{exists}.
+  On Alice's first send, \code{self.conns} is empty, so the condition is \code{False}: the \code{if} body is skipped \ldots{}
+  and no session is created. The next line then reads \code{self.conns["bob"]}, which doesn't exist \(\rightarrow\) \code{KeyError: 'bob'}. \ldots{}
+
+  \textbf{After this fix, the next error will be \code{AttributeError},} on the same line: \code{self.conns[name]} is a dict,
+  so \code{.CKs} doesn't work. Use \code{self.conns[name]["CKs"]} \ldots{}''
+
+  \lbl{What we did:} added \code{not} (kept \code{.keys()}), then changed \code{.CKs} to \code{["CKs"]}; E02 then printed the five header fields.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}[fragile]{A1: prompts (H23)}
+  \footnotesize
+  \lbl{Hoàng \textperiodcentered{} Claude Code, Claude Opus 5.5 \textperiodcentered{} 20/12 19:19 \textperiodcentered{} debugging \code{gov\_wrap}, E04}\\
+  \mut{\code{prompts/Hoang/H23.md}}
+
+  \lbl{Prompt:}
+\begin{lstlisting}[style=out]
+  File ".../E04_government_wrap/E04_government_wrap.py", line 20, in gov_decrypt
+    plaintext = decrypt_with_gcm(master_key, ciphertext, header["receiver_iv"], str(header))
+  ...
+ValueError: Incorrect AES key length (64 bytes)
+what is this error
+\end{lstlisting}
+  \lbl{Answer (excerpt):} ``AES only accepts keys of 16, 24 or 32 bytes. The government recovered a "message key" of
+  \textbf{64 bytes} from \code{c\_gov} and tried to use it as an AES key, so AES refused. \ldots{}
+  \code{message\_key} is 32 bytes. \code{.hex()} turns it into a \textbf{text} string of 64 hex characters \ldots{}
+
+  Fix: encrypt the key itself. \code{encrypt\_with\_gcm} accepts bytes (it only converts if \code{type(plaintext) == str}):
+  \code{c\_gov = encrypt\_with\_gcm(key = shared\_key, plaintext = message\_key, iv = iv\_gov)}''
+
+  \lbl{What we did:} not convinced, because \code{lib.py} types the plaintext as \code{str} \(\rightarrow\) H24.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}[fragile]{A1: prompts (H24)}
+  \footnotesize
+  \lbl{Hoàng \textperiodcentered{} Claude Code, Claude Opus 5.5 \textperiodcentered{} 20/12 19:23 \textperiodcentered{} debugging \code{gov\_wrap}}\\
+  \mut{\code{prompts/Hoang/H24.md}}
+
+  \vspace{0.1cm}
+  \lbl{Prompt:} ``but the source code of encrypt\_with\_gcm() explicitly said that the plaintext is a str?''
+
+  \vspace{0.1cm}
+  \lbl{Answer (excerpt):} ``The signature and docstring say \code{str}, but the code itself accepts both. Look at the body in \code{src/lib.py}:''
+\begin{lstlisting}
+# Convert plaintext to bytes
+if type(plaintext) == str:
+    plaintext = str_to_bytes(plaintext)
+# Encrypt plaintext
+ciphertext_info = cipher.encrypt_and_digest(plaintext)
+\end{lstlisting}
+  ``\ldots{} in Python, type hints like \code{plaintext: str} are \textbf{not enforced} \ldots{}
+  Passing the 32-byte key gives back the same 32 bytes. Passing \code{.hex()} gives back 64 bytes, which is exactly your error.
+  \textbf{The lab clearly expects bytes here.} The test's \code{gov\_decrypt} \ldots{} asks for raw bytes back (\code{decode\_bytes=False}) \ldots{}''
+
+  \lbl{What we did:} passed the raw \code{mk}; E04 printed \code{hello bob}, and test 5 passes.
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}[fragile]{A1: prompts (H25)}
+  \footnotesize
+  \lbl{Hoàng \textperiodcentered{} Claude Code, Claude Opus 5.5 \textperiodcentered{} 20/12 20:33 \textperiodcentered{} debugging \code{receive\_message}, E05}\\
+  \mut{\code{prompts/Hoang/H25.md}}
+
+  \vspace{0.1cm}
+  \lbl{Prompt:} ``why is experiment 5 failed? (record this in prompts)''
+
+  \vspace{0.1cm}
+  \lbl{Answer (excerpt):} ``So Alice \(\rightarrow\) Bob works, Bob \(\rightarrow\) Alice (1st) works, and \textbf{Bob's 2nd message} fails.
+  The cause is the check that decides whether to do a DH ratchet \ldots{}
+\begin{lstlisting}
+old_pk = connection["DHs"]["public"]
+if old_pk != new_pk:
+\end{lstlisting}
+  It compares the sender's key in the header with \textbf{your own} public key (\code{DHs}). Those are two different people's keys,
+  so they are \textbf{never} equal, and the receiver does a DH ratchet on \textbf{every} message. It should compare with the
+  \textbf{last key received from that sender}, \code{DHr} (H04, H18). \ldots{} The fix is two lines:
+\begin{lstlisting}
+if new_pk != connection["DHr"]:
+    connection["DHr"] = new_pk
+\end{lstlisting}
+  (and delete \code{old\_pk = connection["DHs"]["public"]}). \ldots{}''
+
+  \lbl{What we did:} applied it (commit \code{22f99d1}); E05 printed True, True, True and all 18 tests passed (A2).
+\end{frame}
+
+% ---------------------------------------------------------------
+\begin{frame}[fragile]{A1: prompts (H28)}
+  \footnotesize
+  \lbl{Hoàng \textperiodcentered{} Claude Code, Claude Opus 5.5 \textperiodcentered{} 20/12 21:39 \textperiodcentered{} v3, question 5}\\
+  \mut{\code{prompts/Hoang/H28.md}}
+
+  \vspace{0.15cm}
+  \lbl{Prompt:} ``Can you explain more about the risk you talked about in H12?''
+
+  \vspace{0.15cm}
+  \lbl{Answer (excerpt):} ``\textbf{1. It doesn't stop criminals: the receiver can't check \code{c\_gov}} \ldots{}
+  I tested this on the current \code{main} with a "criminal" Alice whose \code{gov\_wrap} returns random bytes instead of the real wrapped key (nothing else changed):''
+\begin{lstlisting}[style=out]
+Bob reads: meet at the docks
+Government fails: ValueError MAC check failed
+\end{lstlisting}
+  ``\textbf{2. The risk for normal users: one key opens everything} \ldots{}
+  Criminals can switch the government copy off by changing their own client (the receiver can't tell), while normal users,
+  who don't, are all exposed to a single master key whose theft or misuse reveals every message, past and future.''
+\end{frame}
+
+% ===============================================================
+\setpart{Appendix · A2 Experiments}
+
+\begin{frame}{A2: the test file on each version (E01)}
+  \small
+  \lbl{Command (one per tag):}\quad
+  \code{git worktree add ../ratchet-<tag> <tag> \&\& cd ../ratchet-<tag>/tests \&\& python3 test\_messenger.py}
+
+  \vspace{0.2cm}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\linewidth}{@{}l l l Y@{}}
+    \toprule
+    \lbl{Tag} & \lbl{Commit} & \lbl{Last lines of the output} & \lbl{``Test passed'' lines} \\
+    \midrule
+    v0   & \code{9bba980} & \code{Ran 18 tests in 0.046s} / \code{FAILED (errors=18)} & none \\
+    v1   & \code{c8ec44a} & \code{Ran 18 tests in 0.281s} / \code{FAILED (errors=15)} & 1, 6, 11 \\
+    v2   & \code{f888260} & \code{Ran 18 tests in 0.337s} / \code{FAILED (errors=15)} & 1, 6, 11 \\
+    v2.1 & \code{a637d96} & \code{Ran 18 tests in 0.319s} / \code{FAILED (errors=15)} & 1, 6, 11 \\
+    v2.2 & \code{fc6bee5} & \code{Ran 18 tests in 1.093s} / \code{FAILED (errors=6)}  & 1, 2, 3, 5, 6, 7, 8, 11, 12, 13, 14, 16 \\
+    v3   & \code{1a8c97f} & \code{Ran 18 tests in 1.087s} / \code{OK}                & all 18; \code{All tests passed successfully!} \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{0.2cm}
+  \mut{Run on 20/12 22:04. Full outputs: \code{deliverables/slides/evidence/E01\_tests\_<tag>.txt}.}
+\end{frame}
+
+\begin{frame}[fragile]{A2: our experiments on v2.2 and v3 (E02--E04)}
+\begin{lstlisting}[style=out]
+$ python3 experiments/E02_send_message/E02_send_message.py src-v22/src     # same on src-v3
+header fields: ['c_gov', 'iv_gov', 'public_key', 'receiver_iv', 'v_gov']
+$ python3 experiments/E03_receive_message/E03_receive_message.py src-v22/src  # same on src-v3
+hello bob
+$ python3 experiments/E04_government_wrap/E04_government_wrap.py src-v22/src  # same on src-v3
+hello bob
+\end{lstlisting}
+  \vspace{0.2cm}
+  \mut{Run on 21/12 on \code{git archive v2.2} (\code{src-v22}) and \code{git archive v3} (\code{src-v3}).
+  The failing runs on our uncommitted working copy (\code{KeyError}, \code{AttributeError}, 64-byte key)
+  exist only as the screenshots in \code{experiments/E0x/test*\_res.png}, shown on the Bug slides.}
+\end{frame}
+
+\begin{frame}[fragile]{A2: our experiments on v2.2 and v3 (E05)}
+\begin{lstlisting}[style=out]
+$ python3 experiments/E05_conversation/E05_conversation.py src-v22/src
+True
+True
+Traceback (most recent call last):
+  ...
+ValueError: MAC check failed           # Bob's 2nd message in a row
+$ python3 experiments/E05_conversation/E05_conversation.py src-v3/src
+True
+True
+True
+\end{lstlisting}
+  \vspace{0.2cm}
+  \mut{Same runs as the previous slide. Also kept as \code{deliverables/slides/evidence/E05\_output\_\{fc6bee5,v3\}.txt}.}
+\end{frame}
+
+\begin{frame}[fragile]{A2: limits and government checks on v3}
+\begin{lstlisting}[style=out]
+$ python3 limits_check.py src-v3/src
+m1: m1
+tampered m2 rejected: ValueError MAC check failed
+m3: m3                                   # a changed ciphertext: later messages still work
+x2 before x1: ValueError MAC check failed      # no out-of-order delivery
+y1: y1
+forged key rejected: MAC check failed
+y3 after forged key: MAC check failed    # a forged header key:
+y4 after forged key: MAC check failed    #   every later message fails
+$ python3 gov_check.py ~/Documents/ratchet-v3  # Alice puts random bytes in c_gov
+Bob reads: meet at the docks
+Government fails: ValueError MAC check failed
+\end{lstlisting}
+  \mut{Scripts and outputs: \code{deliverables/slides/evidence/limits\_check.py}, \code{limits\_check\_output\_v3.txt}, \code{gov\_check.py}, \code{gov\_check\_output\_v3.txt}.}
+\end{frame}
+
+% ===============================================================
+\setpart{Appendix · A3 Git log}
+
+\begin{frame}{A3: git log of main (part 1 of 3)}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\linewidth}{@{}l l l Y@{}}
+    \lbl{commit} & \lbl{date} & \lbl{author} & \lbl{message} \\ \midrule
+\code{6db2081} & 21/12 00:38 & Đặng Minh Hoàng & Merge pull request \#7 from Haiyahhh/hoang/sending-receiving \\
+\code{a637d96} & 21/12 00:17 & Đặng Minh Hoàng & \tagv{v2.1} Merge pull request \#5 from Haiyahhh/hoang/government \\
+\code{f888260} & 20/12 22:22 & Đặng Minh Hoàng & \tagv{v2} Merge pull request \#4 from Haiyahhh/anh/kdf \\
+\code{976d391} & 20/12 22:11 & Nguyễn Hoài Anh & Finish code kdf\_ck, kdf\_rk \\
+\code{a491130} & 20/12 21:26 & Nguyễn Hoài Anh & Finish code kdf\_ck, kdf\_rk \\
+\code{3cc8f31} & 20/12 21:06 & Đặng Minh Hoàng & H27: prompt for merging PR \#5, tags v2.1/v3, DECISIONS update \\
+\code{1a8c97f} & 20/12 21:05 & Đặng Minh Hoàng & \tagv{v3} DECISIONS: record v2.1/v3 tags, send/receive decisions, roadmap vs repo differences [H26] \\
+\code{934b14b} & 20/12 21:04 & Đặng Minh Hoàng & Merge remote-tracking branch 'origin/main' into hoang/sending-receiving \\
+\code{22f99d1} & 20/12 21:03 & Đặng Minh Hoàng & receive\_message: ratchet only when the header key differs from DHr; rename rk to RK; experiments E02-E05 [H25, H26] \\
+\code{fc6bee5} & 20/12 19:57 & Đặng Minh Hoàng & \tagv{v2.2} send\_message, receive\_message: restore from stash after merging main [H16-H24] \\
+\code{6a54e0b} & 20/12 19:44 & Đặng Minh Hoàng & Merge remote-tracking branch 'origin/main' into hoang/sending-receiving \\
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{A3: git log of main (part 2 of 3)}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\linewidth}{@{}l l l Y@{}}
+    \lbl{commit} & \lbl{date} & \lbl{author} & \lbl{message} \\ \midrule
+\code{d824565} & 20/12 18:36 & Nguyễn Hoài Anh & Finish code kdf\_ck, kdf\_rk \\
+\code{49acd71} & 20/12 18:32 & Nguyễn Hoài Anh & Finish code kdf\_ck, kdf\_rk \\
+\code{0168439} & 20/12 18:22 & Nguyễn Hoài Anh & Finish code kdf\_ck, kdf\_rk \\
+\code{8472ee5} & 20/12 15:17 & Nguyễn Hoài Anh & Finish code kdf\_ck, kdf\_rk \\
+\code{1ca6b03} & 20/12 15:07 & Nguyễn Hoài Anh & Finish code kdf\_ck, kdf\_rk \\
+\code{55e4d91} & 20/12 13:40 & Đặng Minh Hoàng & Finish the government wrap for the sender, on-waiting for the sending function to finish in order to test it \\
+\code{c8ec44a} & 19/12 20:01 & Đặng Minh Hoàng & \tagv{v1} Merge pull request \#3 from Haiyahhh/uy/session \\
+\code{c76e330} & 19/12 18:29 & Trần Nhật Uy & Merge branch 'main' into uy/session \\
+\code{d4c198a} & 19/12 18:23 & Trần Nhật Uy & Minor conflict resolution \\
+\code{805dca0} & 19/12 18:20 & Trần Nhật Uy & Full AI prompts \\
+\code{6b86dd1} & 19/12 16:15 & Trần Nhật Uy & Merge remote-tracking branch 'origin/main' into uy/session \\
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{A3: git log of main (part 3 of 3)}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\linewidth}{@{}l l l Y@{}}
+    \lbl{commit} & \lbl{date} & \lbl{author} & \lbl{message} \\ \midrule
+\code{0a5d589} & 19/12 16:06 & Trần Nhật Uy & Merge branch 'uy/certificates' into uy/session \\
+\code{9cde4c4} & 19/12 16:00 & Trần Nhật Uy & session: implement \_init\_sender\_session and \_init\_receiver\_session [U02] \\
+\code{3aa004a} & 19/12 14:54 & Trần Nhật Uy & certificates: implement generate\_certificate and receive\_certificate [U01] \\
+\code{8164e95} & 19/12 10:48 & Trần Nhật Uy & Minor changes: Add documents \\
+\code{e846460} & 17/12 18:40 & Đặng Minh Hoàng & Update the workflow file to be clearer to follow. \\
+\code{6946d18} & 17/12 17:49 & Đặng Minh Hoàng & Added proper README.md for proper repo usage \\
+\code{f2b8db8} & 17/12 17:29 & Đặng Minh Hoàng & Finalize Pre-project planning \\
+\code{9bba980} & 17/12 16:27 & Đặng Minh Hoàng & \tagv{v0} Finalize WORKFLOW.md \\
+\code{949a6fc} & 17/12 16:21 & Đặng Minh Hoàng & Added modified the workflow and the added some documents to the docs/ folder \\
+\code{ee533b0} & 17/12 16:04 & Đặng Minh Hoàng & Starter Code for the Project \\
+\code{0d9e8d8} & 19/12 05:03 & Đặng Minh Hoàng & Initial commit \\
+  \end{tabularx}
+  \vspace{0.15cm}
+  \mut{\code{TZ=Asia/Ho\_Chi\_Minh git log --date=format-local:'\%d/\%m \%H:\%M' main}, 33 commits, 21/12.
+  Hoàng's VM clock ran about 3 h behind GitHub's, so some dates are out of order.}
+\end{frame}

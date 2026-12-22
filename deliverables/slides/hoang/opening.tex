@@ -1,0 +1,56 @@
+% Hoàng: opening slides 0.1-0.3 (title, who did what, this talk in three parts).
+
+% =================================================================
+% OPENING (0.1-0.3)
+% =================================================================
+{\setbeamertemplate{background}{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{soict-title.jpg}}
+ \begin{frame}[plain]
+   \vspace*{2.6cm}
+   \centering\color{white}
+   {\fontsize{26}{30}\selectfont Double Ratchet Chat\par}
+   \vspace{0.25cm}
+   {\large How we built a Signal-style end-to-end encrypted messenger\par}
+   \vspace{0.7cm}
+   {\normalsize Trần Nhật Uy \textperiodcentered{} Nguyễn Hoài Anh \textperiodcentered{} Đặng Minh Hoàng\par}
+   \vspace{0.15cm}
+   {\small Introduction to Cryptography and Security \textperiodcentered{} Bonus lab \textperiodcentered{} Group 5\par}
+   \vspace{0.35cm}
+   {\small Code, prompts and experiments: \href{https://github.com/Haiyahhh/Intro2Security---Bonus-Lab}{\color{white}\ttfamily\underline{github.com/Haiyahhh/Intro2Security-{}-{}-Bonus-Lab}}\par}
+ \end{frame}}
+
+\setpart{Opening}
+\begin{frame}{Who did what}
+  \small
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabularx}{\linewidth}{@{}l Y@{}}
+    \toprule
+    \lbl{Member} & \lbl{Wrote} \\
+    \midrule
+    Trần Nhật Uy & certificates, session setup \\
+    Nguyễn Hoài Anh & key chains: \code{kdf\_ck}, \code{kdf\_rk} \\
+    Đặng Minh Hoàng & government copy (\code{gov\_wrap}), \code{send\_message}, \code{receive\_message}, experiments \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{0.45cm}
+  \normalsize
+  \begin{itemize}
+    \setlength{\itemsep}{0.15cm}
+    \item AI helped us plan, code, test and present, \textbf{this deck and its script included}.
+    \item We recorded every prompt and answer, with a total of \textbf{128 files}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{This talk in three parts}
+  \vspace{0.15cm}
+  \begin{enumerate}
+    \setlength{\itemsep}{0.4cm}
+    \item {\large\bfseries The problem} \quad\mut{Hoài Anh}\\[0.05cm]
+      End-to-end encryption \textperiodcentered{} key ratchets \textperiodcentered{} the Double Ratchet \textperiodcentered{} design decisions
+    \item {\large\bfseries The journey} \quad\mut{Uy, Hoàng}\\[0.05cm]
+      Workflow \textperiodcentered{} version map \textperiodcentered{} development: bugs, AI use and fixes \textperiodcentered{} recap
+    \item {\large\bfseries The final solution} \quad\mut{Hoàng}\\[0.05cm]
+      Final design: sending and receiving \textperiodcentered{} limits and open questions
+  \end{enumerate}
+\end{frame}
