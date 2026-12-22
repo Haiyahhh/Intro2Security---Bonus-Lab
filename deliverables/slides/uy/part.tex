@@ -1,0 +1,196 @@
+% Double Ratchet Chat -- Uy's slides: Part 2 from the start: 2.1 How we worked, 2.2 Version map, 2.3-2.6 (certificates, KDF chains, dead end).
+% Script: deliverables/script/part2_uy.md. Preamble copied from hoang/slides.tex (see ../HOWTO.md).
+% Build: cd deliverables/slides/uy && pdflatex slides.tex && pdflatex slides.tex
+%
+% Images (images/): real screenshots taken on 21/12 (originals in evidence/): s21_pr_merges = merge commits
+% of main in QTerminal (zsh); s23_v1_code = the v1
+% messenger.py in Sublime Text (lines 38, 49-51, 55, 68-70); s24_v0_tests / s24_v1_tests / s25_v2_tests = the test file
+% run on v0, v1, v2 (git worktrees) in QTerminal (zsh). Before/After lines on
+% 2.4a are quoted word for word from the AI's review answers (U07, U16); those lines were never committed.
+
+% =================================================================
+% PART 2: THE JOURNEY, start (2.1 How we worked, 2.2 Version map)
+% =================================================================
+\sectionslide{Part 2: The Journey}{How we worked}{}
+\setpart{Part 2: The Journey · How we worked}
+
+% 2.1
+\begin{frame}{How we worked}
+  \vspace{0.1cm}
+  \begin{columns}[t]
+    \begin{column}{0.47\textwidth}
+      \small
+      \begin{itemize}
+        \setlength{\itemsep}{0.12cm}
+        \item A plan with versions, before any code
+        \item One branch per task, merged by pull request
+        \item Every AI prompt saved as a file
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \small
+      \begin{itemize}
+        \setlength{\itemsep}{0.12cm}
+        \item Every decision: one line in a decision log
+        \item Experiments re-run on old versions
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.45cm}
+  \centering
+  \includegraphics[width=0.92\linewidth]{s21_pr_merges.png}
+  \capt{The pull-request merges in our real git history (screenshot, 21/12).}
+\end{frame}
+
+% 2.2
+\begin{frame}{Version map}
+  \vspace{0.6cm}
+  \centering
+  \begin{tikzpicture}
+    \small
+    \foreach \id/\v/\x/\d/\t in {a/v0/0/17/0, b/v1/2.5/19/3, c/v2/5/20/3, d/v2.1/7.5/21/3, e/v2.2/10/20/12, f/v3/12.5/20/18} {
+      \node[box, minimum width=0.95cm] (\id) at (\x,0) {\bfseries\v};
+      \node[font=\scriptsize, align=center, anchor=north] at ([yshift=-0.12cm]\id.south)
+        {\d\,/\,12\\[-1pt]\textbf{\t\,/\,18} tests};
+    }
+    \foreach \p/\q/\n/\w in {a/b/1/certifi-\\[-2pt]cates, b/c/2/key\\[-2pt]chains, c/d/3/\code{gov\_wrap},
+                             d/e/4/send +\\[-2pt]gov.\ copy, e/f/5/receive\\[-2pt]fix} {
+      \draw[arr] (\p) -- (\q) node[midway, above=2pt, font=\scriptsize, align=center]
+        {\w};
+    }
+    % dead end
+    \node[draw=badred, dashed, rounded corners=2pt, fill=softred, font=\scriptsize, align=center,
+          inner sep=3pt] (dead) at (6.25,2.1) {dead end: a \code{gov\_wrap} the AI wrote before the repo\\not used \(\rightarrow\) rewritten from scratch here};
+    \draw[arr, dashed, color=badred] (dead.south) -- ++(0,-0.55);
+  \end{tikzpicture}
+
+  \vspace{0.6cm}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l Y@{}}
+    \lbl{Planned, skipped} & a one-way chain as \code{v2}: we went straight to the full ratchet \\
+  \end{tabularx}
+  \capt{Dates of the tagged commits. \code{v2.1} is the merge of the government branch on 21/12; its code was written on 20/12.}
+\end{frame}
+
+% =================================================================
+% Certificates and session setup (2.3, 2.4)
+% =================================================================
+\sectionslide{Part 2: The Journey}{Certificates}{}
+\setpart{Part 2: The Journey · Certificates}
+
+% 2.3
+\begin{frame}{Our first version (v1)}
+  \centering
+  \includegraphics[width=\linewidth]{s23_v1_code.png}
+  \capt{The certificate code at \code{v1} (lines 38, 49--51, 55, 68--70).}
+
+  \vspace{0.2cm}
+  \raggedright
+  \begin{columns}[t]
+    \begin{column}{0.36\textwidth}
+      \small
+      \lbl{generate\_certificate}\\ new key pair, kept in \code{self.\_identity}; the certificate holds only the username and the public key
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \small
+      \lbl{receive\_certificate}\\ checks the CA's signature on \code{str(certificate)}
+    \end{column}
+    \begin{column}{0.26\textwidth}
+      \small
+      \lbl{Result}\\ session setup is in \code{v1} too \textperiodcentered{} \textbf{3 of 18} tests pass
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 2.4 (first half: until "[point to the terminal images]")
+\begin{frame}{Three bugs, found by review}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l Y@{}}
+    \lbl{Asked the AI} & ``Kiểm tra xem hàm receive của tôi đã chính xác hay chưa?'' \enspace\mut{(Is my receive function correct?)} \\
+  \end{tabularx}
+
+  \vspace{0.18cm}
+  \lbl{Bug 1: a typo}\par\vspace{1pt}
+  \before{isistance(certificate, dict)}\par\vspace{1pt}
+  \after{isinstance(certificate, dict)}
+
+  \vspace{0.18cm}
+  \lbl{Bug 2: the error text} \mut{(test 6 checks the exact text)}\par\vspace{1pt}
+  \before{raise ValueError("Tampering detected")}\par\vspace{1pt}
+  \after{raise ValueError("Tampering detected!")}
+
+  \vspace{0.18cm}
+  \lbl{Bug 3: the session code used other names than the certificate code}\par\vspace{1pt}
+  \before{self.eg\_key\_pair \quad ["public"]}\par\vspace{1pt}
+  \after{self.\_identity \quad ["public\_key"]}
+
+  \capt{Quoted from the AI's two reviews. All three were fixed before the code was committed.}
+\end{frame}
+
+% 2.4 (second half)
+\begin{frame}{Result after the fixes}
+  \vspace{0.1cm}
+  \centering
+  \lbl{Before (v0)}\par\vspace{2pt}
+  \includegraphics[width=0.72\linewidth]{s24_v0_tests.png}
+
+  \vspace{0.35cm}
+  \lbl{After (v1)}\par\vspace{2pt}
+  \includegraphics[width=0.72\linewidth]{s24_v1_tests.png}
+  \capt{The test file run on \code{v0} and \code{v1} (re-run on 21/12): 0 \(\rightarrow\) 3 of 18 tests pass.}
+\end{frame}
+
+% =================================================================
+% KDF chains (2.5)
+% =================================================================
+\sectionslide{Part 2: The Journey}{KDF chains}{}
+\setpart{Part 2: The Journey · KDF chains}
+
+% 2.5
+\begin{frame}[fragile]{The two KDF chains (v1 \(\rightarrow\) v2)}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l Y@{}}
+    \lbl{Asked the AI} & ``Hàm \code{DH(dh\_pair, dh\_pub)}, \code{KDF\_RK(rk, dh\_out)}, \code{KDF\_CK(ck)} được tính như thế nào?'' \mut{(How are DH, KDF\_RK and KDF\_CK computed?)} \\
+  \end{tabularx}
+
+  \vspace{0.15cm}
+\begin{lstlisting}
+def kdf_ck(ck: bytes) -> tuple[bytes, bytes]:
+    mk = hmac_to_aes_key(ck, "1")
+    next_ck = hmac_to_hmac_key(ck, "2")
+def kdf_rk(rk: bytes, dh_output: bytes) -> tuple[bytes, bytes]:
+    new_rk, chain_key = hkdf(dh_output, rk, "ratchet")
+    return new_rk, chain_key
+\end{lstlisting}
+  \capt{Lines from \code{v2}. No \code{self}, and nothing calls them yet.}
+
+  \vspace{0.15cm}
+  \centering
+  \includegraphics[width=0.72\linewidth]{s25_v2_tests.png}
+  \capt{The test file run on \code{v2} (re-run on 21/12): still 3 of 18.}
+\end{frame}
+
+% =================================================================
+% Dead end (2.6)
+% =================================================================
+\sectionslide{Part 2: The Journey}{A dead end}{}
+\setpart{Part 2: The Journey · Dead end}
+
+% 2.6
+\begin{frame}{Dead end: a \code{gov\_wrap} we did not use}
+  \vspace{0.1cm}
+  \small
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabularx}{\linewidth}{@{}l Y@{}}
+    \toprule
+    \lbl{Before the repo} & the AI had already written a short \code{gov\_wrap} for us \\
+    \lbl{Problem} & a finished result with no journey: no steps, no prompts, nothing to show or explain \\
+    \lbl{Decided} & while planning: ``nah, now I think I'll do the gov wrap all over again, change the workflow and roadmap
+      accordingly, as if there is no gov\_wrap from the beginning'' \mut{(19/12)} \\
+    \lbl{We did} & wrote it again from scratch on its own branch, asking the AI about the handout: a fresh pair \((r, g^r)\) for each message \\
+    \lbl{Learned} & journey \(>\) result: short code is not worth keeping if we cannot show how we got it \\
+    \bottomrule
+  \end{tabularx}
+  \capt{Written before our repo existed, so no commit has it; our decision log records why we did not use it.}
+\end{frame}
