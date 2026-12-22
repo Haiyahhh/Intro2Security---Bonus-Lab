@@ -1,0 +1,11 @@
+# Command: python experiments/E06_certificates/E06_certificates.py (reproduced bug U01: typo `isistance`)
+cert fields: ['public_key', 'username']
+has private key: False
+Traceback (most recent call last):
+  File "D:\HUST\Study\3rd year\ATTT\Intro2Security---Bonus-Lab\experiments\E06_certificates\E06_certificates.py", line 18, in <module>
+    alice.receive_certificate(bob_cert, bob_sig)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\HUST\Study\3rd year\ATTT\Intro2Security---Bonus-Lab\src\messenger.py", line 94, in receive_certificate
+    if not isistance(certificate, dict) or "username" not in certificate or "public_key" not in certificate:
+           ^^^^^^^^^
+NameError: name 'isistance' is not defined. Did you mean: 'isinstance'?

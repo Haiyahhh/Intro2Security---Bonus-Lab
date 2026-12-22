@@ -1,0 +1,9 @@
+# Command: python experiments/E07_session_init/E07_session_init.py (reproduced bug U02: wrong cert key 'public')
+Traceback (most recent call last):
+  File "D:\HUST\Study\3rd year\ATTT\Intro2Security---Bonus-Lab\experiments\E07_session_init\E07_session_init.py", line 18, in <module>
+    alice._init_sender_session("bob")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\HUST\Study\3rd year\ATTT\Intro2Security---Bonus-Lab\src\messenger.py", line 108, in _init_sender_session
+    dhr = self.certs[name]["public"]
+          ~~~~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'public'
