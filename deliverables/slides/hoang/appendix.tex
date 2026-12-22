@@ -3,7 +3,7 @@
 % A1: one slide per prompt cited on the slides (all three parts), in time order. Prompts word for word;
 %     answers are word-for-word excerpts ([…] marks a cut); the full text is in the named file.
 % A2: real commands and outputs as text (deliverables/slides/evidence/, and runs on 21/12).
-% A3: git log of main, 2026, GMT+7. Regenerate before the final merge.
+% A3: git log of main, 2026, GMT+7, up to the merge of PR #10 (22/12).
 
 \sectionslide{Appendix}{Evidence}{0}
 \setpart{Appendix · A1 Prompts}
@@ -36,7 +36,7 @@
 
   \vspace{0.05cm}
   {\color{muted}\scriptsize Tools: Claude Opus 5.5 in Claude Code (CLI) and on claude.ai (P08); Gemini Helium in Antigravity; ChatGPT (model not logged).
-  All 136 prompt files are in \code{prompts/}: \href{https://github.com/Haiyahhh/Intro2Security---Bonus-Lab/tree/main/prompts}{\color{hustblue}\ttfamily\underline{github.com/Haiyahhh/Intro2Security-{}-{}-Bonus-Lab}}.\par}
+  All 137 prompt files are in \code{prompts/}: \href{https://github.com/Haiyahhh/Intro2Security---Bonus-Lab/tree/main/prompts}{\color{hustblue}\ttfamily\underline{github.com/Haiyahhh/Intro2Security-{}-{}-Bonus-Lab}}.\par}
 \end{frame}
 
 % ---------------------------------------------------------------
@@ -455,53 +455,83 @@ Government fails: ValueError MAC check failed
 % ===============================================================
 \setpart{Appendix · A3 Git log}
 
-\begin{frame}{A3: git log of main (part 1 of 3)}
+\begin{frame}{A3: git log of main (part 1 of 5)}
   \scriptsize
   \renewcommand{\arraystretch}{1.05}
   \begin{tabularx}{\linewidth}{@{}l l l Y@{}}
     \lbl{commit} & \lbl{date} & \lbl{author} & \lbl{message} \\ \midrule
+\code{a36997e} & 22/12 11:45 & Đặng Minh Hoàng & Merge pull request \#10 from Haiyahhh/hoang/slides \\
+\code{0399977} & 22/12 11:43 & Đặng Minh Hoàng & final \\
+\code{a2e627c} & 22/12 11:38 & Đặng Minh Hoàng & Merge remote-tracking branch 'origin/main' into hoang/slides \\
+\code{254c3b8} & 22/12 11:38 & Đặng Minh Hoàng & presentation: per-member decks merged, limits and government checks, full script PDF, deliverables cleanup [H36-H89] \\
+\code{1867ea7} & 21/12 15:02 & Đặng Minh Hoàng & Merge pull request \#8 from Haiyahhh/hoang/slides \\
+\code{2754b4a} & 21/12 15:02 & Đặng Minh Hoàng & Merge pull request \#9 from Haiyahhh/uy/session \\
+\code{8aba0b9} & 21/12 12:42 & Trần Nhật Uy & Bug experiments from past mistakes, noted in \textbackslash{}prompts \\
+\code{541ca3f} & 21/12 11:26 & Đặng Minh Hoàng & script: per-slide skeleton split by speaker; tag v2.2; speaker and bonus decisions [H31-H35] \\
+\code{ebfadd7} & 21/12 10:12 & Đặng Minh Hoàng & Merge pull request \#6 from Haiyahhh/uy/session \\
 \code{6db2081} & 21/12 00:38 & Đặng Minh Hoàng & Merge pull request \#7 from Haiyahhh/hoang/sending-receiving \\
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{A3: git log of main (part 2 of 5)}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\linewidth}{@{}l l l Y@{}}
+    \lbl{commit} & \lbl{date} & \lbl{author} & \lbl{message} \\ \midrule
 \code{a637d96} & 21/12 00:17 & Đặng Minh Hoàng & \tagv{v2.1} Merge pull request \#5 from Haiyahhh/hoang/government \\
 \code{f888260} & 20/12 22:22 & Đặng Minh Hoàng & \tagv{v2} Merge pull request \#4 from Haiyahhh/anh/kdf \\
+\code{49e7810} & 20/12 22:20 & Đặng Minh Hoàng & DECISIONS: correct the .hex() line, the bug was never in PR \#5 (v2.1) [H30] \\
+\code{0f8e4a3} & 20/12 22:18 & Đặng Minh Hoàng & presentation: slides (LaTeX, HUST theme), presenter script, evidence outputs [H28, H29] \\
 \code{976d391} & 20/12 22:11 & Nguyễn Hoài Anh & Finish code kdf\_ck, kdf\_rk \\
 \code{a491130} & 20/12 21:26 & Nguyễn Hoài Anh & Finish code kdf\_ck, kdf\_rk \\
 \code{3cc8f31} & 20/12 21:06 & Đặng Minh Hoàng & H27: prompt for merging PR \#5, tags v2.1/v3, DECISIONS update \\
 \code{1a8c97f} & 20/12 21:05 & Đặng Minh Hoàng & \tagv{v3} DECISIONS: record v2.1/v3 tags, send/receive decisions, roadmap vs repo differences [H26] \\
 \code{934b14b} & 20/12 21:04 & Đặng Minh Hoàng & Merge remote-tracking branch 'origin/main' into hoang/sending-receiving \\
 \code{22f99d1} & 20/12 21:03 & Đặng Minh Hoàng & receive\_message: ratchet only when the header key differs from DHr; rename rk to RK; experiments E02-E05 [H25, H26] \\
-\code{fc6bee5} & 20/12 19:57 & Đặng Minh Hoàng & \tagv{v2.2} send\_message, receive\_message: restore from stash after merging main [H16-H24] \\
-\code{6a54e0b} & 20/12 19:44 & Đặng Minh Hoàng & Merge remote-tracking branch 'origin/main' into hoang/sending-receiving \\
   \end{tabularx}
 \end{frame}
 
-\begin{frame}{A3: git log of main (part 2 of 3)}
+\begin{frame}{A3: git log of main (part 3 of 5)}
   \scriptsize
   \renewcommand{\arraystretch}{1.05}
   \begin{tabularx}{\linewidth}{@{}l l l Y@{}}
     \lbl{commit} & \lbl{date} & \lbl{author} & \lbl{message} \\ \midrule
+\code{4a7542a} & 20/12 20:11 & Trần Nhật Uy & Add experiments \\
+\code{7286474} & 20/12 20:10 & Trần Nhật Uy & Merge branch 'uy/session' of https://github.com/Haiyahhh/Intro2Security---Bonus-Lab into uy/session \\
+\code{cbd05a6} & 20/12 20:07 & Trần Nhật Uy & Experiments for Task A functions only. \\
+\code{fc6bee5} & 20/12 19:57 & Đặng Minh Hoàng & \tagv{v2.2} send\_message, receive\_message: restore from stash after merging main [H16-H24] \\
+\code{6a54e0b} & 20/12 19:44 & Đặng Minh Hoàng & Merge remote-tracking branch 'origin/main' into hoang/sending-receiving \\
 \code{d824565} & 20/12 18:36 & Nguyễn Hoài Anh & Finish code kdf\_ck, kdf\_rk \\
 \code{49acd71} & 20/12 18:32 & Nguyễn Hoài Anh & Finish code kdf\_ck, kdf\_rk \\
 \code{0168439} & 20/12 18:22 & Nguyễn Hoài Anh & Finish code kdf\_ck, kdf\_rk \\
 \code{8472ee5} & 20/12 15:17 & Nguyễn Hoài Anh & Finish code kdf\_ck, kdf\_rk \\
 \code{1ca6b03} & 20/12 15:07 & Nguyễn Hoài Anh & Finish code kdf\_ck, kdf\_rk \\
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{A3: git log of main (part 4 of 5)}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\linewidth}{@{}l l l Y@{}}
+    \lbl{commit} & \lbl{date} & \lbl{author} & \lbl{message} \\ \midrule
 \code{55e4d91} & 20/12 13:40 & Đặng Minh Hoàng & Finish the government wrap for the sender, on-waiting for the sending function to finish in order to test it \\
 \code{c8ec44a} & 19/12 20:01 & Đặng Minh Hoàng & \tagv{v1} Merge pull request \#3 from Haiyahhh/uy/session \\
 \code{c76e330} & 19/12 18:29 & Trần Nhật Uy & Merge branch 'main' into uy/session \\
 \code{d4c198a} & 19/12 18:23 & Trần Nhật Uy & Minor conflict resolution \\
 \code{805dca0} & 19/12 18:20 & Trần Nhật Uy & Full AI prompts \\
 \code{6b86dd1} & 19/12 16:15 & Trần Nhật Uy & Merge remote-tracking branch 'origin/main' into uy/session \\
-  \end{tabularx}
-\end{frame}
-
-\begin{frame}{A3: git log of main (part 3 of 3)}
-  \scriptsize
-  \renewcommand{\arraystretch}{1.05}
-  \begin{tabularx}{\linewidth}{@{}l l l Y@{}}
-    \lbl{commit} & \lbl{date} & \lbl{author} & \lbl{message} \\ \midrule
 \code{0a5d589} & 19/12 16:06 & Trần Nhật Uy & Merge branch 'uy/certificates' into uy/session \\
 \code{9cde4c4} & 19/12 16:00 & Trần Nhật Uy & session: implement \_init\_sender\_session and \_init\_receiver\_session [U02] \\
 \code{3aa004a} & 19/12 14:54 & Trần Nhật Uy & certificates: implement generate\_certificate and receive\_certificate [U01] \\
 \code{8164e95} & 19/12 10:48 & Trần Nhật Uy & Minor changes: Add documents \\
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}{A3: git log of main (part 5 of 5)}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\linewidth}{@{}l l l Y@{}}
+    \lbl{commit} & \lbl{date} & \lbl{author} & \lbl{message} \\ \midrule
 \code{e846460} & 17/12 18:40 & Đặng Minh Hoàng & Update the workflow file to be clearer to follow. \\
 \code{6946d18} & 17/12 17:49 & Đặng Minh Hoàng & Added proper README.md for proper repo usage \\
 \code{f2b8db8} & 17/12 17:29 & Đặng Minh Hoàng & Finalize Pre-project planning \\
@@ -511,6 +541,6 @@ Government fails: ValueError MAC check failed
 \code{0d9e8d8} & 19/12 05:03 & Đặng Minh Hoàng & Initial commit \\
   \end{tabularx}
   \vspace{0.15cm}
-  \mut{\code{TZ=Asia/Ho\_Chi\_Minh git log --date=format-local:'\%d/\%m \%H:\%M' main}, 33 commits, 21/12.
+  \mut{\code{TZ=Asia/Ho\_Chi\_Minh git log --date=format-local:'\%d/\%m \%H:\%M' main}, 47 commits, up to the merge of PR \#10 (22/12).
   Hoàng's VM clock ran about 3 h behind GitHub's, so some dates are out of order.}
 \end{frame}
